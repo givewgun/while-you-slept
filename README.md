@@ -45,6 +45,10 @@ What you have before bed changes the night. Cheese is not a sensible choice.
 
 ![A faith, what it believes, and what really happened](docs/faith.jpg)
 
+Every faith also has a picture of you, made in its own image and doing whatever you did to it: on a cave wall, over an altar or on a poster, depending on the century.
+
+![Five gods, all of them you](docs/gods.jpg)
+
 ![Being an Antlered grumble](docs/walk.jpg)
 
 ## A night is already in there
