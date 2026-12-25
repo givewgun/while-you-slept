@@ -62,6 +62,7 @@ export class Sim {
   tell(k, o) { const t = this.say('~' + k, LINES[k]); return o ? t.replace(/\$([a-zA-Z])/g, (_, c) => o[c]) : t; }
   ev(id) { return this.evIx.get(id); }
   log({ type, text, w: weight = 1, p = -1, c = null, a = [], k }) {
+    text = text.replace(/\b([Aa]) (?=(?:\{\w+\|)?(?!uni|use|usu|eu|one\b|once)[aeiou])/gi, '$1n '); // names are not known when the sentences are written
     const { w } = this, id = w.evN++; if (c !== null && c !== undefined && !this.evIx.has(c)) c = null;
     text = capText(text); const e = { id, type, text, w: weight, p, c: c ?? null, a, t: w.t }; if (k) e.k = k; if (w.epoch === 'years') e.y = w.year; else e.d = w.deep;
     w.events.push(e); this.evIx.set(id, e); this.fresh.push(e); if (this.fresh.length > 400) this.fresh.splice(0, 200); if (weight >= 3) w.z += weight * weight * (1 + w.age * .6); return id;

@@ -1,5 +1,5 @@
 // The works themselves. A title in the journal can be opened, and there is something inside.
-import { RNG, num, cap } from '../core/rng.js';
+import { RNG, num, cap, an } from '../core/rng.js';
 import { traitWord } from '../culture/people.js';
 const ORD = ['Three', 'Four', 'Five', 'Six', 'Seven'];
 const strip = t => t.replace(/\{[A-Z]\d+\|([^}]*)\}/g, '$1');
@@ -46,7 +46,7 @@ const KIND = {
     const { r, who, other, noun, beast, place, god } = x, A = who.name.split(' ')[0].toUpperCase(), B = (other.id === who.id ? 'A Clerk' : other.name.split(' ')[0]).toUpperCase(); const S = r.sample([
       [['THE JUDGE', `You are charged with being present.`], [A, `I was only standing there.`], ['THE JUDGE', `That is what it is called.`]],
       [[B, `Did you see the ${noun}?`], [A, `I saw where it had been.`], [B, `Describe it.`], [A, `Like a ${noun}, but sadder.`]],
-      [['THE JUDGE', `Call the ${beast}.`], ['', `(The ${beast} is called. It does not come. It is a ${beast}.)`], ['THE JUDGE', `Let the record show that it was given every chance.`]],
+      [['THE JUDGE', `Call the ${beast}.`], ['', `(The ${beast} is called. It does not come. It is ${an(beast)}.)`], ['THE JUDGE', `Let the record show that it was given every chance.`]],
       [[A, `When I was young we had none of this in ${place}.`], [B, `None of what?`], [A, `Young people.`]],
       [[B, `And if ${god} wakes?`], [A, `Then we shall have been a very good dream, and you will still owe me four coins.`]],
       [['CHORUS', `We are the people of the town.`], ['CHORUS', `We have been told to say so.`]],
