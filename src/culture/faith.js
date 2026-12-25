@@ -33,7 +33,7 @@ export function foundFaith(sim, p, pol, act) {
   let name = `the ${pre} ${short.slice(4)}`; for (const x of rng.shuffle(['Reformed', 'Second', 'True', 'Humbler', 'Other', 'Late', 'New'])) { if (!used.includes(name)) break; name = `the ${x} ${pre} ${short.slice(4)}`; }
   const f = { id: w.faiths.length, name, short, god, by: p.id, born: w.year, par: -1, st, tenets: [{ t: r.t, ev: r.ev }, { t: rng.pick(STANCE[st]), ev: null }], taboo: [rng.pick(r.R.taboo)], rite: rng.pick(RITE), holy: act.p, act: act.k, hue: rng.range(0, 360), sym: rng.int(0, 11), foll: 0, size: 0, martyrs: [], schisms: 0, seed: rng.int(1, 1e9) };
   w.faiths.push(f); act.used = 1; p.founded = f.id; p.fth = f.id; p.fame += 4;
-  f.ev = sim.log({ type: 'faith', w: w.firsts.faith ? 3 : 4, p: p.prov, c: act.ev, a: ['P' + p.id, 'F' + f.id, 'N' + pol.id], text: `${P(p)} was there, or near enough, when ${act.d}, and has been thinking. “${r.t}” By autumn there is ${F(f)}. They call you ${god}. They ${f.rite}, and have strong views on ${f.taboo[0]}.` }); w.firsts.faith = 1; p.deeds.push(f.ev);
+  f.ev = sim.log({ type: 'faith', w: w.firsts.faith ? 3 : 4, p: p.prov, c: act.ev, a: ['P' + p.id, 'F' + f.id, 'N' + pol.id], text: `${P(p)} was there, or near enough, when ${act.d}, and has been thinking. “${r.t}” ${sim.tell('newfaith', { f: F(f), g: god })} They ${f.rite}, and have strong views on ${f.taboo[0]}.` }); w.firsts.faith = 1; p.deeds.push(f.ev);
   f.tenets[0].ev = act.ev; convert(sim, p.prov, f, 1); w.pv[act.p] && (w.pv[act.p].holy = f.id); for (const q of w.geoNb(p.prov)) if (w.pv[q].own === pol.id && rng.chance(.5)) convert(sim, q, f, .5); return f.ev;
 }
 
