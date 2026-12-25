@@ -2,6 +2,7 @@
 import { drawCreature, bodyScale } from './creature.js';
 import { drawCat } from './cat.js';
 import { house, tree, heart, lives, planted } from './home.js';
+import { midwinter } from './gift.js';
 import { palette, css, hsl2rgb } from './palette.js';
 import { biomeOf } from '../world/geo.js';
 import { fork, clamp, lerp } from '../core/rng.js';
@@ -23,6 +24,8 @@ export class Diorama {
     if (this.kinHere()) { const X = mid - 70 * u, Y = this.front.f(X) + 16 * u; this.home = { X, Y }; this.notes.push([X, Y - 50 * u, lives(this.sim, w.kin), 100 * u]); }
     (w.kin.groves || []).filter(T => T.p === this.q).slice(-5).forEach((T, i) => { const X = mid + [118, 330, -330, 520, -530][i] * u, Y = this.front.f(X) + 24 * u; this.trees.push({ T, X, Y }); this.notes.push([X, Y - 90 * u, planted(this.sim, T), 74 * u]); });
   }
+  strings(x, dx) { // the Longest Night, when everybody puts lights up
+    if (!this.pol || this.age < 0 || !midwinter()) return; const { u, t, SW, day } = this, C = ['#ff7e6b', '#ffd873', '#8fe3c2', '#b48be0'], n = Math.ceil(SW / (260 * u)); for (let i = 0; i < n; i++) { const a = i * 260 * u + dx, b = a + 260 * u; if (b < -20 || a > this.W + 20) continue; const y = this.gy - 178 * u - (i % 2) * 14 * u, y2 = this.gy - 178 * u - ((i + 1) % 2) * 14 * u; x.strokeStyle = 'rgba(42,24,66,.6)'; x.lineWidth = 1.6 * u; x.beginPath(); x.moveTo(a, y); x.quadraticCurveTo((a + b) / 2, (y + y2) / 2 + 74 * u, b, y2); x.stroke(); for (let k = 0; k < 9; k++) { const q = (k + .5) / 9, X = a + (b - a) * q, Y = (1 - q) ** 2 * y + 2 * q * (1 - q) * ((y + y2) / 2 + 74 * u) + q * q * y2 + 6 * u, on = .65 + .35 * Math.sin(t * 1.5 + k * 2 + i); x.fillStyle = C[(k + i) % 4]; x.globalAlpha = .22 * on * (1.3 - day); x.beginPath(); x.arc(X, Y, 15 * u, 0, TAU); x.fill(); x.globalAlpha = 1; x.beginPath(); x.ellipse(X, Y, 4.2 * u, 5.6 * u, 0, 0, TAU); x.fill(); } } }
   homestead(x, dx) { const { w } = this.sim, { u, t } = this; for (const { T, X, Y } of this.trees) tree(x, X + dx, Y, u, w.year - T.y, this.day, t, X); if (this.home && w.kin) house(x, this.home.X + dx, this.home.Y, u, w.kin, this.cul?.hue || 0, this.day, t); }
   build() {
     const { sim, q } = this, { w, geo } = sim, p = geo.provs[q], pv = w.pv[q]; this.key = this.state(); this.W = this.cv.clientWidth; this.H = this.cv.clientHeight; this.D = Math.min(1.6, devicePixelRatio || 1); this.SW = Math.max(this.W * 1.9, 1500); this.gy = this.H * .73; this.u = clamp(this.H / 800, .55, 1.25);
@@ -106,7 +109,7 @@ export class Diorama {
     if (!this.water) { if (nightA > 0) { x.fillStyle = `rgba(26,15,72,${nightA})`; x.globalCompositeOperation = 'source-atop'; x.fillRect(0, 0, W, H); } x.globalCompositeOperation = 'destination-over'; x.drawImage(this.skyC, 0, 0, W, H); x.globalCompositeOperation = 'source-over'; }
     if (nightA > 0) { if (this.wins) for (const [a, b, c, d, hz] of this.wins) { const par = hz > .4 ? .32 : hz > .1 ? .62 : 1, X = a + off(par); if (X < -20 || X > W + 20 || (Math.sin(a * 12.9 + b * 7) > .55)) continue; const L = fly && par === .62 ? -H * .2 + Math.sin(this.t * .6) * 7 : 0; x.fillStyle = `rgba(255,212,120,${clamp((1 - day) * 1.4) * (1 - hz)})`; x.fillRect(X, b + L, c, d); } }
     if (this.smoke) for (const [a, b, hz] of this.smoke) for (let i = 0; i < 6; i++) { const k = ((((this.t * .22 + i / 6 + a * .01) % 1) + 1) % 1), par = hz > .4 ? .32 : hz > .1 ? .62 : 1; x.fillStyle = `rgba(90,80,110,${.32 * (1 - k)})`; x.beginPath(); x.arc(a + off(par) + k * 50 * u + Math.sin(k * 6 + i) * 6, b - k * 130 * u, (6 + k * 24) * u, 0, TAU); x.fill(); } if (this.volX) for (let i = 0; i < 9; i++) { const k = (this.t * .1 + i / 9) % 1; x.fillStyle = `rgba(110,85,105,${.35 * (1 - k)})`; x.beginPath(); x.arc(this.volX[0] + off(.12) + Math.sin(k * 5 + i) * 16 + k * 60, this.volX[1] - k * 170 * u, (12 + k * 46) * u, 0, TAU); x.fill(); }
-    if (this.walk) this.walk.update(dt); const dx = off(1); if (this.trees) this.homestead(x, dx); if (this.walk) this.walk.under(x, dx); for (const a of this.actors) if (a.kind !== 'monster') this.actor(a, dt, dx); if (this.walk) this.walk.over_(x, dx);
+    if (this.walk) this.walk.update(dt); const dx = off(1); this.strings(x, dx); if (this.trees) this.homestead(x, dx); if (this.walk) this.walk.under(x, dx); for (const a of this.actors) if (a.kind !== 'monster') this.actor(a, dt, dx); if (this.walk) this.walk.over_(x, dx);
     for (const [X, s, sd] of this.fore || []) { const sx = X * 1.25 + off(1.25); if (sx > -200 && sx < W + 200) { x.save(); x.globalAlpha = .96; this.bush(x, sx, H + 8, s, sd); x.restore(); } } this.weather(dt);
   }
   actor(a, dt, dx) {

@@ -65,6 +65,10 @@ Once somebody down there has invented lamps there is a radio. Turn the dial and 
 
 ![The radio](docs/radio.jpg)
 
+Around midwinter, by your own calendar, they put lights up in the towns and leave a present at the end of the bed.
+
+![A present](docs/gift.jpg)
+
 You can make an animal up. Choose its legs, its heads and where it lives, name it, and let it go. It has no ancestors, and one day somebody down there will notice.
 
 ![Making an animal up](docs/maker.jpg)
