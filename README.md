@@ -65,6 +65,10 @@ Once somebody down there has invented lamps there is a radio. Turn the dial and 
 
 ![The radio](docs/radio.jpg)
 
+Every capital that can print has a museum, full of things you did. They have been dug up, dusted and explained, and every card is wrong. Tap a case to turn its card over.
+
+![The museum, with a skeleton that has been put together by somebody who never met one](docs/museum.jpg)
+
 Around midwinter, by your own calendar, they put lights up in the towns and leave a present at the end of the bed.
 
 ![A present](docs/gift.jpg)
