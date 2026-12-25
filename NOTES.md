@@ -29,7 +29,8 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 ## Backlog
 - Saves of old worlds are about 1.5 MB at year 3,600 and 6 MB at year 23,000, nearly all of it people. Saving still takes about 10 ms, so nothing has been done about it.
 - Big dreams (72,000 Z for all five) are what late sleep is for. After that there is still a surplus.
-- Ideas not started: the paper reporting on the other paper.
+- Ideas not started: the paper reporting on the other paper; the world noticing when you finish the star chart in the telescope; the radio reviewing the museum; animals from your last night walking along the eyelid instead of made-up ones.
+- Run the browser checks five or six at a time at most. More than that and slow frames fail checks that are fine alone. Commit only when every exit code is 0.
 
 ## Screenshots
 `node tools/shots.mjs tools/readme-shots.json` retakes the README pictures. The same tool takes any list of views.
