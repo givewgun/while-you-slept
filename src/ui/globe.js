@@ -106,6 +106,7 @@ export class Globe {
   }
   project(p, lift = 1) { const v = this.R; const x = v[0] * p[0] + v[3] * p[1] + v[6] * p[2], y = v[1] * p[0] + v[4] * p[1] + v[7] * p[2], z = v[2] * p[0] + v[5] * p[1] + v[8] * p[2]; const q = this.VP, X = x * lift, Y = y * lift, Z = z * lift, W = q[3] * X + q[7] * Y + q[11] * Z + q[15]; return { x: ((q[0] * X + q[4] * Y + q[8] * Z + q[12]) / W * .5 + .5) * this.w, y: (.5 - (q[1] * X + q[5] * Y + q[9] * Z + q[13]) / W * .5) * this.h, z, vis: z > .28 }; }
   pick(px, py) { // screen point -> tile
+    if (!this.R) return -1; // nothing drawn yet
     const f = Math.tan(.5 * this.fov), asp = this.w / this.h, nx = (px / this.w * 2 - 1) - this.offX, ny = (1 - py / this.h * 2) - this.offY, d = norm([nx * f * asp, ny * f, -1]), D = this.camD, b = D * d[2], c = D * D - 1.03 * 1.03, disc = b * b - c; if (disc < 0) return -1; const t = -b - Math.sqrt(disc), p = [d[0] * t, d[1] * t, D + d[2] * t], R = this.R, l = [R[0] * p[0] + R[1] * p[1] + R[2] * p[2], R[3] * p[0] + R[4] * p[1] + R[5] * p[2], R[6] * p[0] + R[7] * p[1] + R[8] * p[2]]; const S = this.sim.geo.sphere; let best = -9, at = -1; for (let i = 0; i < S.n; i++) { const k = S.pos[i * 3] * l[0] + S.pos[i * 3 + 1] * l[1] + S.pos[i * 3 + 2] * l[2]; if (k > best) { best = k; at = i; } } return at;
   }
   turn(dx, dy) { const k = .0042 / this.zoom; this.rot = qmul(quat([0, 1, 0], dx * k), qmul(quat([1, 0, 0], dy * k), this.rot)); this.goal = null; }

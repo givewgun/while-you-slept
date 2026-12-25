@@ -53,6 +53,10 @@ Leave it alone for a minute and a half and it runs itself. The buttons go, the v
 
 Some things follow you out. There is a bedside table on the title screen, and what turns up on it stays there from night to night. Where something is still missing there is a clean patch in the dust, the shape of it.
 
+Now and then a war stops for an afternoon and both sides play a game. The rules are odd, the ball may be a goose, and you are the wind. The best result for everybody is a draw.
+
+![A match, with a goose for a ball](docs/match.jpg)
+
 Towns with a printing press have a newspaper, and the newspaper has a cartoon, and the cartoon is of you.
 
 Rulers write to their neighbours, and the letters are kept. They cover wars, soup and, for centuries on end, something that was borrowed and never given back.
