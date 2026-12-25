@@ -49,6 +49,8 @@ Once somebody has printing and a grievance, they will take you to court for thin
 
 ![In court, seen from the jury. You are at the window](docs/court.jpg)
 
+Leave it alone for a minute and a half and it runs itself. The buttons go, the view wanders in and out of towns, and the real time sits in the corner. Touch anything to come back.
+
 Some things follow you out. There is a bedside table on the title screen, and what turns up on it stays there from night to night. Where something is still missing there is a clean patch in the dust, the shape of it.
 
 Rulers write to their neighbours, and the letters are kept. They cover wars, soup and, for centuries on end, something that was borrowed and never given back.
