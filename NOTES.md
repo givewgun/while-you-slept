@@ -23,6 +23,7 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 - `npm test` (about 5 s; the files in `test/` run side by side), `node tools/soak.mjs from to ticks` (several ranges side by side), `tools/play.mjs`, `play2.mjs`, `play3.mjs` (each under a minute, through the real interface).
 - `node tools/sweep.mjs` (about 25 s) leans over every place in eight worlds at three window sizes and reports drawing errors. `PAGE=` points it at another build.
 - `node tools/monkey.mjs [seconds] [seed]` prods six pages at random and reports errors and dead ends.
+- `node tools/polite.mjs` checks that a match waits for an open journal, that a world just opened leaves you alone, and that a replay can always be stopped.
 - `play3` clears the knock that the shipped night opens with, otherwise its dialog covers everything.
 
 ## Backlog
