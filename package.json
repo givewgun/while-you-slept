@@ -6,7 +6,7 @@
   "description": "A world simulation you dream. Idle god game with procedurally generated life, languages, religions and history.",
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "node --test test/sim.test.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
     "sim": "node tools/sim.mjs",
     "shots": "node tools/shots.mjs"
   },

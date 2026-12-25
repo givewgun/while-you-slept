@@ -20,7 +20,7 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 - If all life dies the world goes back to waiting for an itch. If nobody starts thinking, `stir()` nudges the likeliest animal.
 
 ## Checks
-- `npm test` (about 10 s), `node tools/soak.mjs from to ticks` (several ranges side by side), `tools/play.mjs`, `play2.mjs`, `play3.mjs` (each under a minute, through the real interface).
+- `npm test` (about 5 s; the files in `test/` run side by side), `node tools/soak.mjs from to ticks` (several ranges side by side), `tools/play.mjs`, `play2.mjs`, `play3.mjs` (each under a minute, through the real interface).
 - `play3` clears the knock that the shipped night opens with, otherwise its dialog covers everything.
 
 ## Backlog
