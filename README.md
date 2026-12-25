@@ -61,6 +61,10 @@ Press on a star and drag to another, and you have made a constellation. Every co
 
 ![Joining up the stars](docs/stars.jpg)
 
+Once somebody down there has invented lamps there is a radio. Turn the dial and you get the news, the anthem, a caller who has seen a foot, and the forecast for the whole of your body. Two of the stations are not from there.
+
+![The radio](docs/radio.jpg)
+
 You can make an animal up. Choose its legs, its heads and where it lives, name it, and let it go. It has no ancestors, and one day somebody down there will notice.
 
 ![Making an animal up](docs/maker.jpg)

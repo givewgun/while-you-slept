@@ -22,6 +22,9 @@ export class Sound {
     for (const n of a.notes) { const f = hz(n.m); play(f, n.at, n.len * .94, 'sawtooth', .07, 1500); for (const b of [-1, 1.4]) play(hz(n.m + up), n.at, n.len * .9, 'triangle', .075, 2600, b); if (n.l === 5 || n.l === 2 || n.l === 4) play(hz(n.m + 12), n.at, n.len * .8, 'triangle', .03, 3000, 1); }
     for (const n of a.bass) { play(hz(n.m), n.at, n.len * .8, 'triangle', .12, 700); if (n.hit) { const o = C.createOscillator(), v = C.createGain(), t = t0 + n.at * bt; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(42, t + .16); v.gain.setValueAtTime(.3, t); v.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(v); v.connect(bus); o.start(t); o.stop(t + .32); } }
     return { t0, bt }; }
+  hiss(k) { // the space between stations
+    if (!this.ctx) return; const C = this.ctx; if (!this.fizz) { if (!k) return; const b = C.createBuffer(1, C.sampleRate * 3, C.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (.7 + .3 * Math.sin(i / 9000)); const s = C.createBufferSource(), f = C.createBiquadFilter(), g = this.fizz = C.createGain(); s.buffer = b; s.loop = true; f.type = 'bandpass'; f.frequency.value = 2100; f.Q.value = .6; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(this.out); s.start(); } this.fizz.gain.setTargetAtTime(k, C.currentTime, .05); }
+  fade(k) { if (this.band) this.band.gain.setTargetAtTime(.9 * k, this.ctx.currentTime, .05); }
   hush() { if (!this.band) return; const b = this.band; this.band = null; b.gain.setTargetAtTime(0, this.ctx.currentTime, .05); setTimeout(() => b.disconnect(), 400); this.next = this.ctx.currentTime + 1; }
   click() { this.tone(520, { a: .002, d: .09, g: .05, wet: .1, to: 380 }); }
 }
