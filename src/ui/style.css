@@ -17,7 +17,7 @@ svg .f, svg .g { stroke: none; }
 #fx, #lids { pointer-events: none; }
 #ui { position: fixed; inset: 0; pointer-events: none; }
 #ui > * { pointer-events: none; }
-#ui button, #ui .digest, #ui input, #ui label, #ui .what, #title { pointer-events: auto; }
+#ui button, #ui .ref, #ui .digest, #ui input, #ui label, #ui .what, #title { pointer-events: auto; }
 body.shut #ui > :not(#title), body.shut #sheet { visibility: hidden; opacity: 0; }
 body.dream #title { display: none; }
 
@@ -224,3 +224,4 @@ figure.icon { margin: 16px auto 8px; text-align: center; max-width: 300px; } fig
 .flat #out { align-content: start; } .flat.close #pray { visibility: hidden; } .flat #out .nb { top: 34px; } #ui .here { pointer-events: none; }
 .flat #out .here { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: max-content; line-height: 1; } .flat #out .here .ref { padding: 0; line-height: 1.3; } .flat #out .nb { left: 50%; transform: translateX(-50%); width: max-content; max-width: 48vw; padding: 0; } .small.flat #out { top: 8px; }
 .flat #out .here { padding: 0; } .flat #out .nb { top: 38px; }
+.ref { cursor: pointer; touch-action: manipulation; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
