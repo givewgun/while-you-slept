@@ -1,0 +1,20 @@
+{
+  "name": "while-you-slept",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A world simulation you dream. Idle god game with procedurally generated life, languages, religions and history.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test test/",
+    "sim": "node tools/sim.mjs",
+    "shots": "node tools/shots.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dynapuff": "^6.0.0",
+    "@fontsource/alegreya": "^6.0.0",
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}
