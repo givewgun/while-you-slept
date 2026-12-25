@@ -53,6 +53,8 @@ Leave it alone for a minute and a half and it runs itself. The buttons go, the v
 
 Some things follow you out. There is a bedside table on the title screen, and what turns up on it stays there from night to night. Where something is still missing there is a clean patch in the dust, the shape of it.
 
+Out of everybody in the world you notice one person, for no reason, and after that you hear how their family gets on. There is something they hand down. Somebody plants a tree that will not be any good for eighty years, and you are the only one who sees both ends of that.
+
 You can make an animal up. Choose its legs, its heads and where it lives, name it, and let it go. It has no ancestors, and one day somebody down there will notice.
 
 ![Making an animal up](docs/maker.jpg)

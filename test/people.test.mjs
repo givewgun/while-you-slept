@@ -23,7 +23,7 @@ test('rulers write to each other only while they rule, and only about what happe
 
 test('every paper has a cartoon with a caption', async () => {
   const { toon } = await import('../src/ui/toon.js'), { paper, hasPress } = await import('../src/story/paper.js'), { Sim } = await import('../src/sim.js'); const s = new Sim('inky', { snack: 'cheese' }); s.use('drool', 0); let n = 0; const seen = new Set();
-  for (let i = 0; i < 2600; i++) { if (s.w.stage === 2) s.use('itch', 0); if (s.w.knock) s.answer('roll'); s.step(); if (i % 60) continue; const q = s.w.polities.filter(p => !p.died).map(p => p.cap).find(q => hasPress(s, q)); if (q === undefined) continue; const P = paper(s, q); n++; seen.add(P.toon.k); assert.ok(P.toon.cap.startsWith('“')); assert.ok(toon(P.toon.k, P.hue).endsWith('</svg>')); for (const x of P.stories) assert.ok(!/undefined|\$[a-z]/.test(x.head), x.head); } assert.ok(n > 3 && seen.size > 1, n + ' ' + [...seen]);
+  for (let i = 0; i < 2600; i++) { if (s.w.stage === 2) s.use('itch', 0); if (s.w.knock) s.answer('roll'); s.step(); if (i % 260 === 0 && s.w.stage > 4) { s.w.z = 1e5; try { s.use(["crumb", "drool", "twitch"][i / 260 % 3], 3); } catch {} } if (i % 60) continue; const q = s.w.polities.filter(p => !p.died).map(p => p.cap).find(q => hasPress(s, q)); if (q === undefined) continue; const P = paper(s, q); n++; seen.add(P.toon.k); assert.ok(P.toon.cap.startsWith('“')); assert.ok(toon(P.toon.k, P.hue).endsWith('</svg>')); for (const x of P.stories) assert.ok(!/undefined|\$[a-z]/.test(x.head), x.head); } assert.ok(n > 3 && seen.size > 1, n + ' ' + [...seen]);
 });
 
 test('sentences get their articles right', async () => {
