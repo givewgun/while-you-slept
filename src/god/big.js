@@ -39,7 +39,20 @@ const DO = {
 };
 
 // The cat, once let in, does as it likes.
+const apart = (geo, a, b) => { const p = geo.provs[a].pos, q = geo.provs[b].pos; return 1 - (p[0] * q[0] + p[1] * q[1] + p[2] * q[2]); }; // 0 is here, 2 is the far side of the world
+// Another one. It is not yours. at: 0 arrived, 1 staring, 2 nearer, 3 they have fought, 4 friends
+function yearOther(sim) {
+  const { w, geo, rng } = sim, c = w.cat; let o = w.cat2; const say = (pool, p, ww, cause) => sim.log({ type: 'cat', w: ww, p, c: cause, text: sim.tell(pool, { c: c.name, C: cap(c.name), d: o.name, D: cap(o.name), a: V(sim, p), b: V(sim, c.p) }) });
+  if (!o) { if (w.year - w.big.cat < 220 || !rng.chance(.01)) return; const L = busiest(sim, q => apart(geo, q, c.p) > .9); if (!L.length) return; o = w.cat2 = { p: L[0][1], name: rng.pick(['Next Door', 'The Lodger', 'Oh No', 'Also Beans', 'Whoever This Is']), hue: rng.pick([262, 205, 330]), since: w.year, at: 0 }; o.ev = say('cat2come', o.p, 5, c.ev); w.pv[o.p].awe += 3; sim.lucid(3, o.ev); return; }
+  if (o.at === 4) { if (apart(geo, o.p, c.p) > .09 && w.year - c.since > 6) { const nb = geo.provs[c.p].nb.filter(q => geo.provs[q].land); o.p = nb.length ? nb[w.year % nb.length] : c.p; if (rng.chance(.4)) say('cat2follow', o.p, 2, o.ev); } if (w.year % 10 === 0) w.lucid = Math.max(0, w.lucid - .6); return; }
+  if (w.year - o.since < 35 || !rng.chance(.03)) return; o.since = w.year; o.at++;
+  if (o.at === 1) o.ev = say('cat2stare', o.p, 4, o.ev);
+  else if (o.at === 2) { const L = busiest(sim, q => q !== c.p && q !== o.p).sort((a, b) => apart(geo, a[1], c.p) - apart(geo, b[1], c.p)); if (L.length) o.p = L[Math.min(3, L.length - 1)][1]; o.ev = say('cat2near', o.p, 3, o.ev); }
+  else if (o.at === 3) { for (const q of new Set([o.p, c.p])) w.pv[q].pop *= .9; o.ev = say('cat2fight', o.p, 5, o.ev); sim.lucid(6, o.ev); w.dirty = 1; }
+  else { const nb = geo.provs[c.p].nb.filter(q => geo.provs[q].land); o.p = nb.length ? rng.pick(nb) : c.p; o.ev = say('cat2friends', o.p, 5, o.ev); w.lucid = Math.max(0, w.lucid - 10); w.calm = Math.max(w.calm || 0, w.year + 25); }
+}
 export function yearCat(sim) {
+  if (sim.w.cat) yearOther(sim);
   const { w, geo, rng } = sim, c = w.cat; if (!c) return; const v = w.pv[c.p]; v.awe = Math.min(8, (v.awe || 0) + .02); if (w.year % 10 === 0) w.lucid = Math.max(0, w.lucid - .8); if (w.year - c.since < 30 || !rng.chance(.02)) return;
   if (rng.chance(.62)) { const L = busiest(sim, q => q !== c.p); if (!L.length) return; const q = rng.chance(.5) ? L[0][1] : L[rng.int(0, Math.min(14, L.length - 1))][1]; c.from = c.p; c.p = q; c.since = w.year; c.laps++; const id = sim.log({ type: 'cat', w: 3, p: q, c: c.ev, text: sim.tell('catmove', { c: c.name, C: cap(c.name), a: V(sim, c.from), b: V(sim, q) }) }); w.pv[q].awe += 2; if (rng.chance(.3)) sim.act('hand', q, id, false, 'the Cat lay down'); return; }
   const near = geo.provs[c.p].nb.filter(q => w.pv[q].pop > 1), q = near.length ? rng.pick(near) : c.p, d = w.pv[q].pop * .06; w.pv[q].pop -= d; c.off++; sim.log({ type: 'cat', w: 3, p: q, c: c.ev, text: sim.tell('catpush', { c: c.name, C: cap(c.name), a: V(sim, q), n: fmtPop(d) }) });
