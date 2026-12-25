@@ -36,7 +36,6 @@ Every check has been made in Chrome. Safari has not been tried. `tools/phone.mjs
 ## Backlog
 - Saves of old worlds are about 1.5 MB at year 3,600 and 6 MB at year 23,000, nearly all of it people. Saving still takes about 10 ms, so nothing has been done about it.
 - Big dreams (72,000 Z for all five) are what late sleep is for. After that there is still a surplus.
-- Ideas not started: the radio reviewing the museum.
 - Run the browser checks five or six at a time at most. More than that and slow frames fail checks that are fine alone. Commit only when every exit code is 0.
 
 ## Screenshots
