@@ -10,6 +10,8 @@ The things on the eyelid are from the last world you dreamt: animals you made, a
 
 An idle god game in one HTML file. Open `play.html` in a browser. There is nothing to install and it never goes online.
 
+On a phone, shake it, hold it upside down, or lay it on its face and pick it up again. An iPhone has to be given leave first, on the You page of the journal.
+
 On a phone, open https://while-you-slept.gun-k.workers.dev and add it to the home screen. After the first visit it opens with no connection.
 
 ## What it is

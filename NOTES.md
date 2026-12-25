@@ -31,7 +31,7 @@ https://while-you-slept.gun-k.workers.dev is a Cloudflare Worker called `while-y
 
 To put a new build there: `npm run build`, `node tools/site.mjs`, `node tools/site.mjs list`. Send that list as `manifest` to `assets-upload-session` for the Worker, which answers with a one-hour upload token and the hashes it does not have yet. `UPLOAD=token node tools/site.mjs send <account id> <hashes>` sends them and prints a second token on the last one. PUT the Worker with that token in `assets.jwt`, and the same `config` as before: `html_handling: auto-trailing-slash`, `not_found_handling: none`, and `_headers` with `X-Robots-Tag: noindex`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer` for `/*`. Then `node tools/live.mjs <address>` plays it as a phone would, with and without a connection. Do not commit tokens.
 
-Every check has been made in Chrome. Safari has not been tried. `tools/phone.mjs` covers what phones do to a page. `body.flat` is the layout for a phone on its side.
+Every check has been made in Chrome. Safari has not been tried. `tools/phone.mjs` covers what phones do to a page. `src/ui/bed.js` reads how the phone moves; `tools/bed.mjs` plays made-up movement to it, and no real phone has been tried yet, so the limits in `moved` and `turned` are guesses. `body.flat` is the layout for a phone on its side.
 
 ## Backlog
 - Saves of old worlds are about 1.5 MB at year 3,600 and 6 MB at year 23,000, nearly all of it people. Saving still takes about 10 ms, so nothing has been done about it.
