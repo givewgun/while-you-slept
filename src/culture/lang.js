@@ -38,6 +38,7 @@ export function compound(L, rng, a, b) { // -> { name, gloss }
   if (b && L.headFirst) [x, y] = [y, x];
   let s = tidy(b ? x + (L.glue === '-' || L.glue === "'" ? (x.length + y.length > 8 ? '' : L.glue) : /[aeiouöü]$/.test(x) || /^[aeiouöü]/.test(y) ? '' : L.glue) + y : x);
   if (RUDE.test(s) || s.length < 3) s = tidy(s + rng.pick(L.ends));
+  s = s.replace(/^[-']+|[-']+$/g, '');
   return { name: s.split('-').map(cap).join('-'), gloss: b ? `${a}-${b}` : a };
 }
 export function personName(L, rng) {
@@ -51,7 +52,7 @@ export function daughter(L, rng, id) {
   for (const k in L.lex) D.lex[k] = ap(L.lex[k]);
   D.map = laws.map(l => LAWS.indexOf(l)); return D;
 }
-export const shift = (D, name) => { let t = name.toLowerCase(); for (const i of D.map || []) t = t.replace(LAWS[i][0], LAWS[i][1]); t = tidy(t); return t.length > 2 && !RUDE.test(t) ? t.split('-').map(cap).join('-') : name; };
+export const shift = (D, name) => { let t = name.toLowerCase(); for (const i of D.map || []) t = t.replace(LAWS[i][0], LAWS[i][1]); t = tidy(t).replace(/^[-']+|[-']+$/g, ''); return t.length > 2 && !RUDE.test(t) ? t.split('-').map(cap).join('-') : name; };
 
 // A script: each letter becomes a few strokes on a small grid. Returns SVG path data per letter.
 export function glyphs(L, text, size = 18) {

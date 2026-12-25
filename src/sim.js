@@ -67,6 +67,7 @@ export class Sim {
   killPerson(...a) { return killPerson(this, ...a); }
   awaken(sp, c) { return civ.awaken(this, sp, c); }
   anyCity() { const { w, rng } = this, p = rng.weighted(this.geo.provs, p => p.land ? w.pv[p.id].pop : 0); return p ? p.id : 0; }
+  anyCityQuiet() { const { w } = this; let k = Math.random() * w.pop; for (let q = 0; q < w.pv.length; q++) { k -= w.pv[q].pop || 0; if (k <= 0) return q; } return 0; } // for the screen only: never touches the dream's dice
   beast1(pol) { return civ.beastName(this, pol).replace(/^\{S\d+\|(.*)s\}$/, '$1').toLowerCase().replace(/^animals$/, 'animal'); }
   ruinCity(q, how, cause) { const { w } = this, pv = w.pv[q]; if (!pv.city) return; pv.ruin.push({ n: pv.city.name, g: pv.city.gloss, y: w.year, how, won: pv.city.won.map(x => x.n) }); if (pv.city.won.length || w.year - pv.city.born > 150) this.log({ type: 'ruin', w: 2, p: q, c: cause, text: `{V${q}|${pv.city.name}} is empty. ${this.rng.pick(['Doors go on opening and closing for a while, out of habit.', 'Grass comes up through the market, asks no price.', 'The last person to leave locks up, then stands there holding the key.'])}` }); pv.city = null; w.dirty = 1; }
   sack(q, pol, cause) { const { w, rng } = this, pv = w.pv[q]; if (!pv.city) return; const won = pv.city.won.pop(); pv.pop *= .7; this.log({ type: 'sack', w: 2, p: q, c: cause, a: ['N' + pol.id], text: won ? `The soldiers of ${the(pol)} pull down the ${won.n}. It takes longer than building it did, and nobody sings.` : `${V(this, q)} burns for six days. Someone saves a chair.` }); }
@@ -123,10 +124,13 @@ export class Sim {
     if (w.year % 5 === 0 && w.sapients.length < 3 && w.year - w.lastWord > 350) this.checkMinds(.004);
     civ.yearLand(this); for (const p of w.polities) if (!p.died) civ.yearPolity(this, p);
     if (w.year % 5 === 0 || w.wars.length) civ.yearWars(this); yearPeople(this); yearFaith(this); yearMonsters(this); this.nature(); yearOdd(this); civ.yearTongues(this); civ.yearFragile(this); yearPrayers(this); yearSpace(this);
-    if (!civ.alive(w).length) this.again();
+    if (!civ.alive(w).length) this.again(); this.census();
     if (w.year % 25 === 0) { if (w.pop < w.pop50 * .55 && w.pop50 > 30) { this.log({ type: 'dark', w: 4, c: w.events.filter(e => e.w >= 3).at(-1)?.id ?? null, text: `A dark age. There were ${fmtPop(w.pop50)} people and now there are ${fmtPop(w.pop)}. They look at the aqueducts and assume giants.` }); w.pop50 = w.pop; } else w.pop50 = Math.max(w.pop, (w.pop50 || 0) * .85); this.prune(); }
     w.lucid = clamp(w.lucid - .018 + (civ.alive(w).some(p => p.tech.includes(TID.oneiro)) ? .055 : 0), 0, 100); // slow leak: people get used to things
     this.knocking();
+  }
+  census() { // who held how much of the world, thinned out as the night gets longer
+    const { w } = this, H = w.hist || (w.hist = []), gap = w.histGap || (w.histGap = 10); if (w.year % gap) return; H.push({ y: w.year, p: w.polities.filter(p => !p.died && p.pop > .05).map(p => [p.id, Math.round(p.pop * 10) / 10]) }); if (H.length > 160) { w.hist = H.filter((_, i) => i % 2 === 0); w.histGap = gap * 2; }
   }
   again() { const { w, geo } = this, sp = w.species[w.sapients[0]]; const c = living(w).filter(s => s.g.land > .45).sort((a, b) => b.g.brain - a.g.brain)[0]; const s = c && !c.sapient ? c : sp; if (!s.pop) { s.pop = new Float32Array(geo.provs.length); s.pop[geo.provs.find(p => p.land && p.temp > .4)?.id ?? 0] = 1; } if (!s.sapient) { s.g.brain = .8; this.awaken(s, w.events.at(-1)?.id); } else { const q = geo.provs.filter(p => p.land && p.temp + w.heat > .3 && p.moist > .25), at = this.rng.pick(q.length ? q : geo.provs.filter(p => p.land)).id, cul = w.cultures.at(-1); w.pv[at].pop = 3; w.pv[at].cul = cul.id; w.pv[at].scorch = 0; const id = this.log({ type: 'again', w: 5, p: at, text: `Everyone is gone. It is quiet for a long time. Then a door opens in ${V(this, at)} and three families come up out of the cellar, squinting, and begin again with fire.` }); civ.makePolity(this, { cul, provs: [at], tech: [] }).founding = id; } }
   nature() {
