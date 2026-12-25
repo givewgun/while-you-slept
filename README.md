@@ -10,6 +10,8 @@ The things on the eyelid are from the last world you dreamt: animals you made, a
 
 An idle god game in one HTML file. Open `play.html` in a browser. There is nothing to install and it never goes online.
 
+On a phone, open https://while-you-slept.gun-k.workers.dev and add it to the home screen. After the first visit it opens with no connection.
+
 ## What it is
 
 The planet is the iris of a sleeping eye, and your body is its physics. Oceans are drool. Meteors are biscuit crumbs. Storms are snoring. Animals evolve in the warm shallows, some of them work out how to talk, and then they look up and try to explain you. They are usually wrong, and they found churches on it.

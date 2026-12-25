@@ -26,6 +26,13 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 - `node tools/polite.mjs` checks that a match waits for an open journal, that a world just opened leaves you alone, and that a replay can always be stopped.
 - `play3` clears the knock that the shipped night opens with, otherwise its dialog covers everything.
 
+## The hosted copy
+https://while-you-slept.gun-k.workers.dev is a Cloudflare Worker called `while-you-slept` that has files and no code. Anybody with the address can open it; search engines are asked not to list it. Saves stay in the browser that made them, so a phone and a computer have separate nights.
+
+To put a new build there: `npm run build`, `node tools/site.mjs`, `node tools/site.mjs list`. Send that list as `manifest` to `assets-upload-session` for the Worker, which answers with a one-hour upload token and the hashes it does not have yet. `UPLOAD=token node tools/site.mjs send <account id> <hashes>` sends them and prints a second token on the last one. PUT the Worker with that token in `assets.jwt`, and the same `config` as before: `html_handling: auto-trailing-slash`, `not_found_handling: none`, and `_headers` with `X-Robots-Tag: noindex`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer` for `/*`. Then `node tools/live.mjs <address>` plays it as a phone would, with and without a connection. Do not commit tokens.
+
+Every check has been made in Chrome. Safari has not been tried. `tools/phone.mjs` covers what phones do to a page. `body.flat` is the layout for a phone on its side.
+
 ## Backlog
 - Saves of old worlds are about 1.5 MB at year 3,600 and 6 MB at year 23,000, nearly all of it people. Saving still takes about 10 ms, so nothing has been done about it.
 - Big dreams (72,000 Z for all five) are what late sleep is for. After that there is still a surplus.
