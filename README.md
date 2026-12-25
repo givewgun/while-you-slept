@@ -57,6 +57,10 @@ Out of everybody in the world you notice one person, for no reason, and after th
 
 ![One family, their house, and a tree that somebody planted](docs/home.jpg)
 
+Press on a star and drag to another, and you have made a constellation. Every country will tell you at once what it is, and no two of them agree.
+
+![Joining up the stars](docs/stars.jpg)
+
 You can make an animal up. Choose its legs, its heads and where it lives, name it, and let it go. It has no ancestors, and one day somebody down there will notice.
 
 ![Making an animal up](docs/maker.jpg)
