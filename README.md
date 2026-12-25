@@ -29,6 +29,8 @@ Everything in it is made by the simulation: the continents, the animals, the lan
 
 Later on, when you have been asleep long enough to afford it, you can **dream big**. You may let the cat in.
 
+When a night has gone on long enough you can watch the whole of it again in under a minute, from the journal or from the page that greets you in the morning.
+
 Lean over any town and you can keep a postcard from it. Once they have invented printing, you can read the local paper.
 
 What you have before bed changes the night. Cheese is not a sensible choice.

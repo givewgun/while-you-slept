@@ -17,10 +17,10 @@ export class FX {
   }
   frame(dt, still) {
     const { cv, x, app } = this, D = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== Math.round(W * D) || cv.height !== Math.round(H * D)) { cv.width = Math.round(W * D); cv.height = Math.round(H * D); } x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); if (!app.globe.VP || !app.sim) return; const { w, geo } = app.sim, G = app.globe, R = app.R * G.zoom, cx = G.cx * W, cy = G.cy * H; this.t = (this.t || 0) + dt;
-    this.big(w, G, R, cx, cy, dt, still);
+    if (!app.film) this.big(w, G, R, cx, cy, dt, still);
     // monsters stand on the world where they are
-    for (const m of w.monsters) { const p = this.at(m.p); if (!p.vis) continue; x.save(); x.translate(p.x, p.y + 6); x.globalAlpha = clamp((p.z - .28) * 4); drawCreature(x, m.g, { s: 62 * G.zoom ** .5, t: this.t, seed: m.id }); x.restore(); }
-    if (w.epoch === 'years' && app.view === 'globe') this.labels(W);
+    for (const m of app.film ? [] : w.monsters) { const p = this.at(m.p); if (!p.vis) continue; x.save(); x.translate(p.x, p.y + 6); x.globalAlpha = clamp((p.z - .28) * 4); drawCreature(x, m.g, { s: 62 * G.zoom ** .5, t: this.t, seed: m.id }); x.restore(); }
+    if (w.epoch === 'years' && app.view === 'globe' && !app.film) this.labels(W);
     // loose sleep
     this.nextZ -= dt; if (this.nextZ < 0 && w.stage >= 3 && app.view === 'globe' && !document.hidden && this.zs.length < 5) { this.nextZ = 5 + Math.random() * 6; const q = w.epoch === 'years' ? app.sim.anyCityQuiet() : Math.floor(Math.random() * geo.provs.length), p = this.at(q); if (p.vis) this.zs.push({ x: p.x, y: p.y, X: p.x, Y: p.y, t: 0, s: 20 + Math.random() * 12, v: Math.ceil(app.sim.income() * (9 + Math.random() * 8)), sd: Math.random() * 9 }); }
     for (const z of this.zs) { z.t += dt; const k = z.t / 13; z.X = z.x + Math.sin(z.t * .9 + z.sd) * 16 + (z.x - cx) * k * .5; z.Y = z.y - z.t * 15; x.save(); x.translate(z.X, z.Y); x.rotate(Math.sin(z.t * .7 + z.sd) * .22 - .1); x.globalAlpha = clamp(z.t * 2) * clamp((1 - k) * 4); x.font = `600 ${z.s * lerp(.8, 1.25, k)}px DynaPuff`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 6; x.strokeStyle = 'rgba(40,16,58,.75)'; x.strokeText('Z', 0, 0); x.fillStyle = '#ffd873'; x.fillText('Z', 0, 0); x.restore(); } this.zs = this.zs.filter(z => z.t < 13);
