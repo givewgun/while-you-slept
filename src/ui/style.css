@@ -168,3 +168,4 @@ dialog { border: 0; padding: 0; background: #3a1c4a; color: var(--ink); border-r
 @media (max-width: 720px) { .paper { padding: 20px 18px 26px; } .cols { grid-template-columns: 1fr; } .cols article:nth-child(4) { grid-column: auto; } .mast p { flex-wrap: wrap; justify-content: center; } }
 .small.close #out, .close .small #out { margin-top: 12px; }
 .filming #maps, .filming .maps, .filming #tray, .filming #pray, .filming footer .br, .filming .sp, .filming .when, .filming .sleep, .filming .dreambig { visibility: hidden; } .fy { font: 700 2.3rem var(--big); color: var(--butter); text-shadow: 0 2px 10px #26123a, 0 0 4px #26123a; font-variant-numeric: tabular-nums; }
+.blurb { text-wrap: balance; }
