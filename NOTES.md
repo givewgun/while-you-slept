@@ -9,7 +9,8 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 - `src/sim.js` is the clock: ages, years, events, saving. `geo` is rebuilt from the seed, `w` is what gets saved.
 - `src/life` genomes and ecology. `src/culture` languages, peoples, nations, faiths, technology. `src/god/powers.js` everything you can do.
 - `src/story` the narrator. `lines.js` holds the pools of sentences, used through `sim.tell(pool, {...})`, which picks the least used one. `books.js` writes the books, `odd.js` the anomalies, `monsters.js`, `prayers.js`, `space.js`, `thoughts.js` (what a citizen is thinking).
-- `src/ui/main.js` the interface. `globe.js` WebGL, `diorama.js` the close view, `walk.js` sleepwalking, `journal.js` the panel, `fx.js` what the powers look like, `lids.js` the eyelids.
+- `src/ui/main.js` the interface. `globe.js` WebGL, `diorama.js` the close view, `walk.js` sleepwalking, `journal.js` the panel, `fx.js` what the powers look like, `lids.js` the eyelids, `nest.js` the dreams inside the dream (level 1 a citizen's, level 2 an animal's, level 3 a bedroom with a clock that tells the real time).
+- `src/god/whisper.js` what you can put in somebody's dream, and what it does to history.
 - `src/night.json` the dream that ships with the game. To make another: `TURN=9 NOTE="..." node tools/dream.mjs christmas 4600 cheese 1700 src/night.json`.
 
 ## Rules worth keeping
@@ -17,6 +18,15 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 - Every event has a cause id or null, and causes always come before effects. A test checks it.
 - Only `sim.rng` or a `fork()` in the simulation, never `Math.random`, or saves stop resuming exactly.
 - If all life dies the world goes back to waiting for an itch. If nobody starts thinking, `stir()` nudges the likeliest animal.
+
+## Checks
+- `npm test` (about 10 s), `node tools/soak.mjs from to ticks` (several ranges side by side), `tools/play.mjs`, `play2.mjs`, `play3.mjs` (each under a minute, through the real interface).
+- `play3` clears the knock that the shipped night opens with, otherwise its dialog covers everything.
+
+## Backlog
+- Economy: by the Age of Leaving there is far more Z than there is to spend. Showing people things in dreams helps; it may need more.
+- Saves of old worlds are large. Old minor events could be thinned.
+- Not yet looked at by eye on a phone: the digest, the journal's language page, sleepwalking after the layout changes.
 
 ## Screenshots
 `node tools/shots.mjs tools/readme-shots.json` retakes the README pictures. The same tool takes any list of views.
