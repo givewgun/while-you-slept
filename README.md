@@ -77,6 +77,10 @@ Every capital that can print has a museum, full of things you did. They have bee
 
 ![The museum, with a skeleton that has been put together by somebody who never met one](docs/museum.jpg)
 
+Towns that are not the capital have a playhouse. The plays are three acts long and are about things that really happened, in the order that they caused each other, as told by people who were not there. Somebody in a blanket plays you. You may laugh, or you may snore, and they will have to manage.
+
+![At the playhouse. You are the one in the blanket](docs/play.jpg)
+
 Around midwinter, by your own calendar, they put lights up in the towns and leave a present at the end of the bed.
 
 ![A present](docs/gift.jpg)
