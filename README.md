@@ -49,6 +49,8 @@ Once somebody has printing and a grievance, they will take you to court for thin
 
 ![In court, seen from the jury. You are at the window](docs/court.jpg)
 
+Some things follow you out. There is a bedside table on the title screen, and what turns up on it stays there from night to night. Where something is still missing there is a clean patch in the dust, the shape of it.
+
 Rulers write to their neighbours, and the letters are kept. They cover wars, soup and, for centuries on end, something that was borrowed and never given back.
 
 ![Letters between two rulers, kept in a biscuit tin](docs/letters.jpg)
