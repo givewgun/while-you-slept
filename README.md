@@ -29,13 +29,15 @@ Everything in it is made by the simulation: the continents, the animals, the lan
 
 Later on, when you have been asleep long enough to afford it, you can **dream big**. You may let the cat in.
 
-Lean over any town and you can keep a postcard from it.
+Lean over any town and you can keep a postcard from it. Once they have invented printing, you can read the local paper.
 
 What you have before bed changes the night. Cheese is not a sensible choice.
 
 ![The cat, asleep behind a city](docs/cat.jpg)
 
 ![Everyone at once, the living and the dead, at one long table](docs/table.jpg)
+
+![The local paper, with the week’s events, the weather, and corrections](docs/paper.jpg)
 
 ![Inside somebody’s dream, where you are the weather](docs/dream.jpg)
 
