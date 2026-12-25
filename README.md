@@ -4,6 +4,8 @@ You are a god, and you are asleep. This is what you are dreaming.
 
 ![The world, seen through an eye that is mostly shut](docs/eye.jpg)
 
+![The title screen, with things walking along your eyelid](docs/doze.jpg)
+
 An idle god game in one HTML file. Open `play.html` in a browser. There is nothing to install and it never goes online.
 
 ## What it is
