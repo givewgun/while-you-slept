@@ -1,5 +1,5 @@
 // While You Slept. The screen side: an eye, seen from the inside.
-import { thing } from '../story/kin.js'; import { kinSays } from './home.js'; import { Stars } from './stars.js'; import { the } from '../culture/civ.js'; import { Doze } from './doze.js'; import { Stage } from './stage.js'; import { hasStage } from '../story/play.js'; import { herd } from './herd.js'; import { Radio } from './radio.js'; import { Museum } from './museum.js'; import { Scope } from './scope.js'; import { TID } from '../culture/tech.js'; import { hasMuseum } from '../story/museum.js'; import { midwinter, season, unwrap } from './gift.js'; import { hasRadio } from '../story/radio.js'; import { Sim, SNACKS, plain, when } from '../sim.js';
+import { thing } from '../story/kin.js'; import { kinSays } from './home.js'; import { Stars } from './stars.js'; import { the } from '../culture/civ.js'; import { Doze } from './doze.js'; import { Stage } from './stage.js'; import { PictureBook } from './picturebook.js'; import { hasStage } from '../story/play.js'; import { herd } from './herd.js'; import { Radio } from './radio.js'; import { Museum } from './museum.js'; import { Scope } from './scope.js'; import { TID } from '../culture/tech.js'; import { hasMuseum } from '../story/museum.js'; import { midwinter, season, unwrap } from './gift.js'; import { hasRadio } from '../story/radio.js'; import { Sim, SNACKS, plain, when } from '../sim.js';
 import { POWERS, POWER, costOf, unlocked } from '../god/powers.js';
 import { ITCHES, bound, express } from '../life/genome.js';
 import { answerPrayer } from '../story/prayers.js';
@@ -144,6 +144,7 @@ class App {
   ringing() { // it never opens by itself. It rings, and then it stops
     const { w } = this.sim, m = w.call, on = !!m && !m.done && !w.knock; this.E.call.hidden = !on || !!this.film || !!this.walk || !!this.nest; if (!on) return; if (this.rang !== m.id) { this.rang = m.id; this.rings = 0; this.rung = 0; } this.keepFor(m, 45); const now = performance.now(); if (this.E.call.hidden || !this.speed || this.rings >= 7 || now - this.rung < 5200 || $('#ask dialog')) return; this.rung = now; this.rings++; this.sound.ring(); if (this.meta.sound) navigator.vibrate?.([180, 90, 180]); if (!this.meta.toldCall) { this.meta.toldCall = 1; this.saveMeta(); this.tip('Your phone is ringing. It is for somebody else.', 6); }
   }
+  read(id) { this.book = new PictureBook(this, id, CALM); }
   pickUp() { const m = this.sim.w.call; if (!m || m.done) return; if (this.view === 'near') this.leanOut(true); this.sheet(false); new Call(this, CALM); }
   kickoff() { const { w } = this.sim, m = w.match, on = !!m && !m.done; this.E.match.hidden = !on; if (on && this.matchSeen !== m.ev) this.keepFor(m, 30); if (!on || this.matchSeen === m.ev || !this.idle()) return; this.matchSeen = m.ev; this.queue = this.queue.filter(e => e.id !== m.ev); this.matchDay(); }
   matchDay() { // forty-five seconds, six players, and a certain amount of wind

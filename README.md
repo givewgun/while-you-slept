@@ -107,6 +107,10 @@ Rulers write to their neighbours, and the letters are kept. They cover wars, sou
 
 ![Letters between two rulers, kept in a biscuit tin](docs/letters.jpg)
 
+Anybody who did two things worth writing down can be read to you as a picture book. The verse is for whoever is in bed. The small print underneath is what happened.
+
+![Read to you, for once](docs/book.jpg)
+
 Every nation has an anthem in its own language, about things that really happened to it, and you can have it sung to you. A nation that broke away keeps the old tune and spoils it slightly.
 
 Every faith also has a picture of you, made in its own image and doing whatever you did to it: on a cave wall, over an altar or on a poster, depending on the century.
