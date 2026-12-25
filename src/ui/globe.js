@@ -8,7 +8,7 @@ const M = { // column-major 4x4 helpers
   persp(f, asp, n, fr) { const t = 1 / Math.tan(f / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (fr + n) / (n - fr), -1, 0, 0, 2 * fr * n / (n - fr), 0]); },
 };
 const COMMON = `#version 300 es
-precision highp float; precision highp int;
+precision highp float; precision highp int; precision highp sampler2D;
 uniform mat4 uVP; uniform mat3 uRot; uniform vec3 uSun; uniform float uT; uniform vec3 uAir; uniform float uNight;
 vec3 shade(vec3 col, vec3 n, vec3 wn, float glow, vec3 lamp){ // toon-ish light with a violet night
   float d = dot(n, uSun), day = smoothstep(-.18, .3, dot(wn, uSun)); float l = .34 + .5*smoothstep(-.1,.55,d) + .28*smoothstep(.45,.95,d);
