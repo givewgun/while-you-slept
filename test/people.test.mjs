@@ -14,3 +14,9 @@ test('every nation has an anthem that can be sung, and singing changes nothing',
   for (const p of s.w.polities) { const a = anthem(s, p); assert.equal(a.lines.length, 6); for (const l of a.lines) { assert.ok(l.english && !/undefined|\$|NaN/.test(l.english + l.words.join(' '))); if (l.ev !== null) assert.ok(s.ev(l.ev).a.includes('N' + p.id)); } assert.equal(a.silent, p.gov === 'order'); assert.equal(a.notes.length === 0, a.silent); let end = 0; for (const n of a.notes) { assert.ok(n.len > 0 && n.at >= end - 1e-9 && n.m > 40 && n.m < 97); end = n.at + n.len; } sung += a.notes.length; }
   assert.ok(sung > 50); assert.equal(s.save(), before); assert.deepEqual(anthem(s, s.w.polities[0]).notes, anthem(s, s.w.polities[0]).notes);
 });
+
+test('rulers write to each other only while they rule, and only about what happened', async () => {
+  const { letters, pairs } = await import('../src/story/letters.js'); let n = 0; for (const seed of ['post', 'stamp']) { const s = new Sim(seed, { snack: 'cheese' }); s.use('drool', 0); for (let i = 0; i < 2300; i++) { if (s.w.stage === 2) s.use('itch', 0); if (s.w.knock) s.answer('roll'); s.step(); }
+    const before = s.save(); for (const p of s.w.polities) for (const j of pairs(s, p.id)) { const L = letters(s, p.id, j); assert.deepEqual(L.letters, letters(s, j, p.id).letters); let y = -1; for (const l of L.letters) { n++; assert.ok(l.y >= y); y = l.y; const a = s.w.people[l.by], b = s.w.people[l.dear]; assert.ok(a.pol === l.from && b.pol === l.to && a.crowned <= l.y && (!a.died || a.died >= l.y)); assert.ok(s.ev(l.ev).a.includes('N' + l.from) && s.ev(l.ev).a.includes('N' + l.to)); assert.ok(!/undefined|\$|\{|NaN/.test(l.text + l.ps + l.end + (l.reply?.text || ''))); } } assert.equal(s.save(), before); }
+  assert.ok(n > 20, 'only ' + n + ' letters');
+});
