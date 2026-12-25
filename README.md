@@ -6,6 +6,8 @@ You are a god, and you are asleep. This is what you are dreaming.
 
 ![The title screen, with things walking along your eyelid](docs/doze.jpg)
 
+The things on the eyelid are from the last world you dreamt: animals you made, and the people it will remember longest. Tap one to be told who it was.
+
 An idle god game in one HTML file. Open `play.html` in a browser. There is nothing to install and it never goes online.
 
 ## What it is
