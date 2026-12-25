@@ -107,12 +107,21 @@ export class Sim {
     if (w.stage === 2) { if (w.t - w.wetT > 240) this.use('itch', 0, { free: 1 }); return; }
     w.deep++; w.heat += ((w.push + Math.sin(w.deep / 47) * .035) - w.heat) * .06; w.push *= .985;
     ecoTick(this); evolve(this);
+    if (!living(w).length) { w.stage = 2; w.wetT = w.t - 150; w.silences = (w.silences || 0) + 1; this.log({ type: 'silence', w: 5, c: w.lastDoom ?? null, text: w.silences > 1 ? 'And quiet again. The waves come in, and nobody counts them.' : 'The last of them stops, mid-morning, in a rock pool. Nobody notices, because that was everybody. The dream goes on for a while with the lights on and nobody in it. Then you feel an itch.' }); return; }
     if (!w.greened && w.deep > 28) { w.greened = 1; w.stage = Math.max(w.stage, 4); this.log({ type: 'green', w: 4, text: `Something ${this.flora().word} creeps out of the sea and starts to cover the land. It wants nothing from anyone. It is the happiest thing you will dream all night.` }); }
     if (w.deep > 60 && rng.chance(.0035)) { const q = rng.pick(geo.provs).id; rng.chance(.5) ? this.use('crumb', q, { free: 1 }) : this.eruptAge(); }
-    if (w.deep > 130 && w.deep % 3 === 0) this.checkMinds();
+    if (w.deep > 130 && w.deep % 3 === 0) this.checkMinds(); if (w.deep > 480 && w.deep % 70 === 0) this.stir();
   }
   flora() { const r = fork('flora', this.w.seed), h = r.pick([95, 120, 150, 75, 172, 285, 330, 18, 48, 210]); return { hue: h, word: h < 30 || h > 320 ? 'red' : h < 60 ? 'gold' : h < 140 ? 'green' : h < 190 ? 'blue-green' : h < 250 ? 'blue' : 'violet' }; }
   eruptAge() { const { w, geo } = this; const v = geo.provs.filter(p => p.volc >= 0); if (!v.length) return; const q = this.rng.pick(v); w.erupt.push({ c: q.volc, t: w.t }); const id = this.log({ type: 'erupt', w: 4, p: q.id, text: `You grind your teeth for a million years. Every mountain that can catch fire does, beginning with ${V(this, q.id)}.` }); this.doom(id, 'in the years of ash', geo.provs.filter(p => p.land && this.rng.chance(.35)).map(p => p.id), -.08); }
+  stir() { // a dream does not wait for ever for somebody to be in it: the likeliest animal is brought on a little
+    const { w, geo, rng } = this, all = living(w).filter(s => !s.sapient); if (!all.length) return; const s = all.sort((a, b) => this.promise(b) - this.promise(a))[0], g = s.g, q = s.pop.reduce((b, x, i) => x > s.pop[b] ? i : b, 0); const v = V(this, q), nm = `{S${s.id}|${pl(s.name)}}`; let text;
+    if (g.land <= .5) { g.land = Math.min(1, g.land + .3); g.legs = Math.max(g.legs, 1.2); text = `The ${nm} have been spending longer and longer on the beach at ${v}. They say nothing about it, being animals.`; if (g.land > .5) for (const p of geo.provs) if (p.land && p.coast && s.pop[q] > 0 && rng.chance(.3)) s.pop[p.id] = Math.max(s.pop[p.id], .3); }
+    else { g.brain = Math.min(1, g.brain + .13); g.social = Math.min(1, g.social + .1); g.size = Math.max(.2, g.size); g.arms = Math.max(g.arms, w.deep > 800 ? 1 : g.arms); text = this.tell('stir', { s: nm, v, z: `{S${s.id}|${s.name}}` }); }
+    if (!s.awoke) s.awoke = this.log({ type: 'stir', w: 3, p: q, a: ['S' + s.id], text }); else this.log({ type: 'stir', w: 2, p: q, c: s.awoke, a: ['S' + s.id], text });
+    if (w.deep > 1150) { g.land = Math.max(g.land, .8); g.legs = Math.max(1, g.legs); g.brain = Math.max(g.brain, .7); this.awaken(s, s.awoke); }
+  }
+  promise(s) { return s.g.brain * 1.4 + s.g.social * .5 + (s.g.arms > .5 ? .35 : 0) + (s.g.land > .45 ? .6 : 0) + (s.g.size > .12 ? .2 : 0) + Math.min(.3, s.range * .02); }
   checkMinds(p = .06) {
     const { w, rng } = this; if (w.sapients.length >= 3) return; const need = w.deep > 900 ? .3 : w.deep > 600 ? .45 : .6;
     const c = living(w).filter(s => !s.sapient && s.g.brain > need && s.g.land > .45 && s.g.social > .3 && s.range > 2 && s.g.size > .12); if (!c.length) return; const s = rng.weighted(c, x => x.g.brain * x.g.social * (x.g.arms > .5 ? 2 : .6)); if (rng.chance(p * (s.g.arms > .5 ? 1.5 : .5))) this.awaken(s, s.awoke ?? null);

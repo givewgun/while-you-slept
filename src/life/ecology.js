@@ -21,7 +21,7 @@ export function seedLife(sim, prov, cause) {
   const s = register(w, { name: nameSpecies(g, rng), noun: '', par: -1, born: w.deep, g, pop: new Float32Array(n), tot: 0, peak: 0 });
   s.noun = s.name.split(' ').pop(); s.pop[prov] = .4;
   w.firsts.life = 1;
-  sim.log({ type: 'life', w: 5, p: prov, c: cause, a: ['S' + s.id], text: `In the warm shallows something that had been chemistry decided to be a {S${s.id}|${s.name}}. Nobody saw. There was nobody.` });
+  sim.log({ type: 'life', w: 5, p: prov, c: cause, a: ['S' + s.id], text: `In the warm shallows something that had been chemistry decided to be a {S${s.id}|${s.name}}. ${w.silences ? "It has no idea what happened to the last lot." : "Nobody saw. There was nobody."}` });
   return s;
 }
 

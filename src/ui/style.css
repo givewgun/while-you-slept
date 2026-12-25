@@ -141,3 +141,10 @@ dialog { border: 0; padding: 0; background: #3a1c4a; color: var(--ink); border-r
 .small footer { grid-template-columns: 1fr auto; padding: 0 12px max(10px, env(safe-area-inset-bottom)); gap: 8px; } .small .mid { grid-column: 1 / -1; grid-row: 2; gap: 6px; } .small #line { font-size: 1.12rem; min-height: 5.4em; align-content: center; } .small #line.w5 { font-size: 1.2rem; } .small #tray { justify-content: flex-start; overflow-x: auto; width: 100%; scrollbar-width: none; } .small .pw { flex: 0 0 66px; } .small #pray { flex-direction: row; } .small #pray span { display: none; } .small #pray button { padding: 3px; } .small #maps { display: flex; } .small #maps button { padding: 3px 8px 4px; } .small #out { top: 92px; } .small .digest li { grid-template-columns: 1fr; gap: 0; } .small .digest span { text-align: left; } .small .pp { grid-template-columns: 1fr; justify-items: center; text-align: center; } .small dialog .in { padding: 24px 18px; } .small .snack { width: 92px; } .small .snack svg { width: 48px; height: 48px; } .small #jour { padding: 8px 15px; }
 @media (max-height: 640px) { #line { min-height: 44px; font-size: 1.1rem; } .pw > span { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+/* later fixes, kept last on purpose */
+.tabs [aria-current], .tabs [aria-current]:hover { background: #2a1450; color: #fff; }
+.tight #tray { width: 100%; gap: 2px; justify-content: center; flex-wrap: nowrap; } .tight .pw { flex: 0 1 62px; min-width: 0; padding-inline: 0; } .tight #line.w5 { font-size: 1.26rem; }
+#line { position: relative; } #line::before { content: ""; position: absolute; inset: -14px -40px -6px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, #3b2046b8, #3b204600); }
+.itch[aria-pressed=true] { outline: 3px solid var(--butter); background: #45206a; } #title .three { max-width: 860px; }
+.tight footer, .tight .mid { min-width: 0; max-width: 100%; } .tight footer { grid-template-columns: minmax(0, 1fr) auto; } .tight #tray { display: flex; }
