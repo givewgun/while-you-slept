@@ -78,6 +78,7 @@ export const nameSpecies = (g, rng, noun, avoid) => { const a = adjFor(g, rng, a
 // What an itch can do. The player picks one of three.
 export const ITCHES = [
   { k: 'legs', n: 'More legs', d: 'Two more. For emphasis.', f: g => { g.legs += 1; g.land += .15; } },
+  { k: 'fins', n: 'Somewhere to be', d: 'Bigger fins, and an opinion about which way is forward.', f: g => { g.fins = 1; g.size += .06; g.land -= .1; } },
   { k: 'arms', n: 'Hands', d: 'Something to fidget with. Fidgeting leads to tools.', f: g => { g.arms += 1; g.brain += .05; } },
   { k: 'wings', n: 'Wings', d: 'They will leave the ground and be smug about it.', f: g => { g.wings = 1; g.size = Math.min(g.size, .45); } },
   { k: 'brain', n: 'Worry', d: 'A bigger brain, and all that comes with it.', f: g => { g.brain += .16; } },

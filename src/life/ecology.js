@@ -32,7 +32,7 @@ export function speciate(sim, par, prov, { itch, cause, amt = 1, shareAll } = {}
   const same = form(g) === form(par.g), noun = same || rng.chance(.25) ? par.noun : nounFor(g, rng);
   const used = new Set(w.species.map(s => s.name));
   let name; for (let k = 0; k < 8; k++) { name = nameSpecies(g, rng, noun, [par.name.split(' ')[0].toLowerCase()]); if (!used.has(name)) break; }
-  if (used.has(name)) name = cap(adjFor(g, rng) + ' ' + name.toLowerCase());
+  if (used.has(name)) name = cap(adjFor(g, rng, name.toLowerCase().split(' ')) + ' ' + name.toLowerCase());
   const s = register(w, { name, noun, par: par.id, born: w.deep, g, pop: new Float32Array(n), tot: 0, peak: 0 });
   if (itch) s.itched = itch.k;
   // the split: the daughter takes the neighbourhood, the parent keeps the rest

@@ -3,6 +3,7 @@ const w = d => `<svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`;
 export const ICON = {
   drool: w('<path class="f" d="M6 14c6-5 12-5 18-1 6-4 12-4 18 1-5 7-11 10-18 10S11 21 6 14z"/><path class="g" d="M30 22c0 7 5 10 5 15a5.5 5.5 0 0 1-11 0c0-5 6-8 6-15z"/>'),
   itch: w('<path class="s" d="M10 36c6-3 8-12 6-20M20 40c6-4 9-13 7-23M30 41c6-4 8-12 7-21"/><circle class="g" cx="13" cy="10" r="3.5"/><circle class="g" cx="27" cy="10" r="2.5"/><circle class="g" cx="38" cy="13" r="3"/>'),
+  walk: w('<circle class="f" cx="26" cy="9" r="5.500"/><path class="f" d="M20 16h11l5 20H15z"/><path class="s" d="M30 20l11-2M30 24l11 0M20 38l-3 6M30 38l4 6"/><path class="g" d="M20 6c1-6 11-6 12-1l7-2-5 5z"/>'),
   crumb: w('<path class="f" d="M12 30l4-13 11-5 10 8 1 13-10 6-12-2z"/><circle class="k" cx="21" cy="24" r="2"/><circle class="k" cx="29" cy="29" r="2"/><circle class="k" cx="28" cy="20" r="1.5"/><path class="s" d="M8 6l7 7M20 3l2 6M4 18l6 2"/>'),
   twitch: w('<path class="f" d="M9 10c10 0 14 4 15 12 1 6 5 8 12 8 4 0 5 7 0 8-12 1-20-2-22-12-1-6-3-8-7-8-3 0-2-8 2-8z"/><path class="s" d="M34 10l3 5-4 2 4 6M41 14l2 4"/>'),
   warm: w('<path class="f" d="M5 24c8-6 14 4 20-1s12-3 18 1v16H5z"/><path class="k2" d="M5 31c8-6 14 4 20-1s12-3 18 1"/><circle class="g" cx="24" cy="12" r="6"/>'),

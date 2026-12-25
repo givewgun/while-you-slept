@@ -17,6 +17,7 @@ const READ = {
   night: { good: ['The monster was a test, and somebody passed.'], bad: ['What It fears, walks.', 'Pity the Sleeper, who has to look at them too.'], taboo: ['speaking of teeth', 'lamps out'], n: ['Lit Lamp', 'Frightened God', 'Under-Bed'] },
   hand: { good: ['The Hand came down, and it was gentle.', 'We were carried. We can be carried again.'], bad: ['Anything may be picked up.', 'Hold on to something.'], taboo: ['waving', 'being on roofs'], n: ['Hand', 'Carried People', 'Five Fingers'] },
   hum: { good: ['There is a tune under everything.', 'Be quiet and you will know it.'], bad: ['The song is to keep us from asking.'], taboo: ['applause'], n: ['Hum', 'Low Note', 'Cradle Song'] },
+  walk: { good: ['It came down in Its nightshirt, and brought bread.', 'Be kind to anyone with their eyes shut.'], bad: ['Hold on to your hat.', 'It walks, and It does not look where It is going.'], taboo: ['waking a sleepwalker', 'hats indoors', 'hats outdoors'], n: ['Barefoot One', 'Nightshirt', 'Shut Eyes'] },
   erupt: { good: ['The Sleeper’s forehead is hot. Bring cloths.', 'Ash is a blanket for those who need it most.'], bad: ['The hill is a mouth, and we live on the lip.'], taboo: ['lighting pipes from the hill'], n: ['Hot Forehead', 'Fevered One'] },
   odd: { good: ['The world has seams, and light comes through.', 'What makes no sense makes the most.'], bad: ['Do not look at it directly.'], taboo: ['explaining'], n: ['Seam', 'Second Moon', 'Wrong Door'] },
 };
