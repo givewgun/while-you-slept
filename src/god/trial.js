@@ -15,7 +15,7 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 
 export function yearTrial(sim) {
   const { w, rng } = sim, t = w.trial; if (w.ban && w.year >= w.ban.until) { const b = w.ban; w.ban = null; sim.log({ type: 'unban', w: 3, c: b.ev, p: b.p, text: sim.tell('unban', { k: VERB[b.k] }) }); }
-  if (t && !t.done) { if (w.year - t.y > 60) sentence(sim, true); return; }
+  if (t && !t.done) { if (w.knock) t.until = Math.max(t.until || 0, w.year + 20); else if (w.year > (t.until ||= t.y + 60)) sentence(sim, true); return; }
   if (w.year % 10 || w.knock || (t && w.year - t.y < 700)) return; const bad = w.acts.filter(a => a.bad && VERB[a.k] && a.ev !== null && sim.ev(a.ev) && w.pv[a.p]); const kinds = new Map(); for (const a of bad) kinds.set(a.k, a); if (kinds.size < 2 || !rng.chance(.12)) return;
   const room = alive(w).filter(p => hasPress(sim, p.cap)); if (!room.length) return; const sore = p => bad.filter(a => w.pv[a.p].own === p.id).length * 5 + Math.sqrt(p.pop) / 40, pol = room.sort((a, b) => sore(b) - sore(a))[0];
   const judge = sim.newPerson({ role: 'judge', pol, prov: pol.cap }), pros = sim.newPerson({ role: 'advocate', pol, prov: pol.cap }), sp = w.sapients?.length ? w.sapients.map(x => (typeof x === 'number' ? x : x.id)) : [pol.sp], charges = [...kinds.values()].slice(-3);

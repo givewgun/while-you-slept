@@ -4,10 +4,11 @@ export const RULES = {
   goose: { t: 'The ball is a goose. It has been told, and it is not happy.' }, two: { t: 'There are two balls, so that nobody feels left out.' }, moon: { t: 'Nobody may come down until they are ready.' },
   square: { t: 'The ball is square, out of respect.' }, grow: { t: 'The ball gets a little bigger every time somebody touches it.' }, swap: { t: 'Every fifteen seconds they change their minds about whose goal is whose.' } };
 export const LONG = 45; // seconds
+const one = p => !p.died && !/s$/.test(p.name); // the early ones are called things like the Hearths, and do not field a team
 export function yearMatch(sim) {
-  const { w, rng } = sim, m = w.match; if (m && !m.done) { const gone = w.polities[m.a].died || w.polities[m.b].died; if (gone) { m.done = 1; return; } if (w.year - m.y > 30) alone(sim); return; }
-  if (w.year % 3 || w.knock || (w.trial && !w.trial.done) || w.year < 300 || (m && w.year - m.y < 450)) return; const W = w.wars.filter(W => w.year - W.since >= 3 && !w.polities[W.a].died && !w.polities[W.b].died)[0]; let a, b;
-  if (W && rng.chance(.22)) { a = w.polities[W.a]; b = w.polities[W.b]; } else if ((!m || w.year - m.y > 900) && rng.chance(.02)) { const L = alive(w).sort((x, y) => y.pop - x.pop).slice(0, 5); if (L.length < 2) return; [a, b] = rng.sample(L, 2); } else return;
+  const { w, rng } = sim, m = w.match; if (m && !m.done) { const gone = w.polities[m.a].died || w.polities[m.b].died; if (gone) { m.done = 1; return; } if (w.knock) m.until = Math.max(m.until || 0, w.year + 15); /* one visitor at a time */ else if (w.year > (m.until ||= m.y + 30)) alone(sim); return; }
+  if (w.year % 3 || w.knock || (w.trial && !w.trial.done) || w.year < 300 || (m && w.year - m.y < 450)) return; const W = w.wars.filter(W => w.year - W.since >= 3 && one(w.polities[W.a]) && one(w.polities[W.b]))[0]; let a, b;
+  if (W && rng.chance(.22)) { a = w.polities[W.a]; b = w.polities[W.b]; } else if ((!m || w.year - m.y > 900) && rng.chance(.02)) { const L = alive(w).filter(one).sort((x, y) => y.pop - x.pop).slice(0, 5); if (L.length < 2) return; [a, b] = rng.sample(L, 2); } else return;
   const L = w.langs[w.cultures[a.cul].lang] ?? w.langs[0], raw = word(L, rng, 'game'), name = cap(typeof raw === 'string' ? raw : raw.w || raw.word || 'Ball'), war = !!(W && a.id === W.a);
   const ev = sim.log({ type: 'match', w: 5, p: b.cap, c: war ? W.last ?? W.ev : null, a: ['N' + a.id, 'N' + b.id], text: sim.tell(war ? 'truce' : 'match', { n: the(a), N: cap(the(a)), m: the(b), M: cap(the(b)), g: name, v: V(sim, b.cap) }) });
   w.match = { y: w.year, a: a.id, b: b.id, p: b.cap, ev, name, war, rule: rng.pick(Object.keys(RULES)), done: 0 };
