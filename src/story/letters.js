@@ -23,14 +23,14 @@ const ruler = (w, n, y) => { let r = null; for (const p of w.people) if (p.pol =
 export function letters(sim, i, j) {
   const { w } = sim, [lo, hi] = i < j ? [i, j] : [j, i], r = fork('letters', w.seed, lo * 1e4 + hi), out = [], used = new Set();
   let ev = w.events.filter(e => SAY[e.type] && e.a?.includes('N' + lo) && e.a.includes('N' + hi)); ev = ev.filter((e, k) => !k || e.type !== ev[k - 1].type || e.y - ev[k - 1].y > 60); while (ev.length > 7) { let at = 1, low = 99; for (let k = 1; k < ev.length - 1; k++) { const v = e_w(ev[k]) + (ev.filter(x => x.type === ev[k].type).length > 1 ? 0 : 3); if (v < low) { low = v; at = k; } } ev.splice(at, 1); }
-  const o = r.pick(LENT); let owner = null, lent = 0, a = 0, b = 0;
+  const signed = {}, sign = p => END[p.traits[(signed[p.id] = (signed[p.id] ?? -1) + 1) % 2]] || 'Yours'; const o = r.pick(LENT); let owner = null, lent = 0, a = 0, b = 0;
   ev.forEach((e, k) => {
     const N = e.a.filter(x => x === 'N' + lo || x === 'N' + hi).map(x => +x.slice(1)), v = [...e.text.matchAll(/\{V\d+\|([^}]*)\}/g)].map(m => m[1])[0], ps = [...e.text.matchAll(/\{P\d+\|([^}]*)\}/g)].map(m => m[1]), who = e.type === 'war' && /because \{P\d+\|([^}]*)\} did not/.exec(e.text)?.[1];
     const ok = SAY[e.type].filter(s => (!s.v || v) && (!s.pair || ps.length > 1) && (!s.who || who)); if (!ok.length) return; const fresh = ok.filter(s => !used.has(s)); if (!fresh.length) return; const s = r.pick(fresh); used.add(s);
     const from = N[s.a], to = N[1 - s.a], // written by whoever ruled that year
       fill = t => t.replaceAll('$who', who).replaceAll('$Who', who).replaceAll('$one', ps[0]).replaceAll('$two', ps[1]).replaceAll('$v', v), A = ruler(w, from, e.y), B = ruler(w, to, e.y); if (!A || !B || (s.pair && [A.name, B.name].some(n => ps.some(p => p.startsWith(n))))) return; const last = k === ev.length - 1; let ps_ = null;
     if (e.type !== 'bright') { if (owner === null) { owner = from; lent = e.y; ps_ = `You are welcome to borrow the ${o}. We only have the one.`; } else if (last && e.y - lent > 40 && a + b > 1) ps_ = from === owner ? `Keep the ${o}. I think that it was always the reason to write.` : `I enclose the ${o}. It was behind the door.`; else { const p = from === owner ? OWNER[a++] : HOLDER[b++]; if (p && (e.y - lent > 8 || !p.includes('$n'))) ps_ = p.replaceAll('$o', o).replaceAll('$n', (e.y - lent).toLocaleString('en-US')); } }
-    out.push({ y: e.y, from, to, by: A.id, dear: B.id, text: fill(s.t), ps: ps_, end: END[A.traits[0]] || 'Yours', ev: e.id, reply: s.r ? { from: to, by: B.id, text: fill(s.r), end: END[B.traits[0]] || 'Yours' } : null });
+    out.push({ y: e.y, from, to, by: A.id, dear: B.id, text: fill(s.t), ps: ps_, end: sign(A), ev: e.id, reply: s.r ? { from: to, by: B.id, text: fill(s.r), end: sign(B) } : null });
   });
   const gone = [lo, hi].map(n => w.polities[n]).filter(p => p.died).sort((x, y) => x.died - y.died)[0]; return { letters: out, thing: o, gone };
 }

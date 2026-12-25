@@ -18,7 +18,7 @@ import { biomeWord, biomeOf } from '../world/geo.js';
 import { people as pop, cap, num, an, clamp, list } from '../core/rng.js';
 import { when, plain } from '../sim.js';
 
-export const wearOf = (sim, p) => { const cul = sim.w.cultures[p.cul]; return { hue: p.role === 'ruler' ? 265 : cul.hue, hat: cul.hat, rank: p.role, tool: { general: 'spear', prophet: 'staff', poet: 'book', inventor: 'book', explorer: 'case', heretic: 'lamp', slayer: 'spear' }[p.role] || null, stripes: p.id % 2 }; };
+export const wearOf = (sim, p) => { const cul = sim.w.cultures[p.cul]; return { hue: p.role === 'ruler' ? 265 : cul.hue, hat: cul.hat, rank: p.role, tool: { general: 'spear', prophet: 'staff', poet: 'book', judge: 'book', advocate: 'case', inventor: 'book', explorer: 'case', heretic: 'lamp', slayer: 'spear' }[p.role] || null, stripes: p.id % 2 }; };
 export const art = p => (/ (Empire|Union|League|Hearths)$|^(Kingdom|Holy|Republic|Quiet)/.test(p.name) ? 'the ' : '');
 export const bodyOf = (sim, sp, seed = 0) => ({ ...sp.g, hue: sp.g.hue + (seed * 37 % 30) - 15, arms: Math.max(1, sp.g.arms), wings: 0, legs: Math.min(1.4, Math.max(1, sp.g.legs)) });
 export const face = (sim, p, size) => portrait(bodyOf(sim, sim.w.species[p.sp], p.look), size, { seed: p.look, person: wearOf(sim, p), asleep: !!p.died });

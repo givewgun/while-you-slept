@@ -1,4 +1,5 @@
 // Everything that happens in the air between you and the world: crumbs, hands, feet, labels, loose Zs.
+import { drawNightcap } from './court.js';
 import { drawCat, drawSock } from './cat.js';
 import { clamp, lerp } from '../core/rng.js';
 import { drawCreature } from './creature.js';
@@ -18,6 +19,7 @@ export class FX {
   frame(dt, still) {
     const { cv, x, app } = this, D = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== Math.round(W * D) || cv.height !== Math.round(H * D)) { cv.width = Math.round(W * D); cv.height = Math.round(H * D); } x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); if (!app.globe.VP || !app.sim) return; const { w, geo } = app.sim, G = app.globe, R = app.R * G.zoom, cx = G.cx * W, cy = G.cy * H; this.t = (this.t || 0) + dt;
     if (!app.film) this.big(w, G, R, cx, cy, dt, still);
+    if (w.hat && !app.film) { x.save(); const a = .36; x.translate(cx + Math.sin(a) * R * .95, cy - Math.cos(a) * R * .95); x.rotate(a); drawNightcap(x, R, w.hat.hue, still ? 0 : this.t); x.restore(); }
     // monsters stand on the world where they are
     for (const m of app.film ? [] : w.monsters) { const p = this.at(m.p); if (!p.vis) continue; x.save(); x.translate(p.x, p.y + 6); x.globalAlpha = clamp((p.z - .28) * 4); drawCreature(x, m.g, { s: 62 * G.zoom ** .5, t: this.t, seed: m.id }); x.restore(); }
     if (w.epoch === 'years' && app.view === 'globe' && !app.film) this.labels(W);

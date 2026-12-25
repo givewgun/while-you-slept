@@ -45,6 +45,10 @@ What you have before bed changes the night. Cheese is not a sensible choice.
 
 ![A faith, what it believes, and what really happened](docs/faith.jpg)
 
+Once somebody has printing and a grievance, they will take you to court for things you really did. You may snore, mumble, say sorry or blame somebody else. Look at who is on the jury first.
+
+![In court, seen from the jury. You are at the window](docs/court.jpg)
+
 Rulers write to their neighbours, and the letters are kept. They cover wars, soup and, for centuries on end, something that was borrowed and never given back.
 
 ![Letters between two rulers, kept in a biscuit tin](docs/letters.jpg)

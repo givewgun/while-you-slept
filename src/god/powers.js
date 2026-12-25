@@ -1,4 +1,5 @@
 // What a sleeping body does, and what that means if you live on it.
+import { contempt } from './trial.js';
 import { clamp, cap, num, people as fmtPop, list , pl } from '../core/rng.js';
 import { V, N, P, F, S, the, The, take, settle, learn, makePolity, peace, alive } from '../culture/civ.js';
 import { nextTech, TECH } from '../culture/tech.js';
@@ -28,7 +29,7 @@ export const unlocked = (w, k) => w.stage >= POWER[k].stage;
 export function use(sim, k, prov, opt = {}) { // returns event id, or null if it could not be done
   const { w, geo, rng } = sim, free = opt.free, cost = costOf(w, k); if (!unlocked(w, k) || (!free && w.z < cost)) return null;
   const f = DO[k]; const id = f(sim, prov, opt); if (id === null || id === undefined) return null;
-  if (!free) { w.z -= cost; w.heatOf[k] = (w.heatOf[k] || 0) + 1; w.used++; if (w.stage >= 5) sim.lucid({ hum: 0, warm: .8, cold: .8, drool: .7, mumble: 1.6, hand: 3.2, crumb: 2.2, night: 2.6, bless: 1.4, snore: 1.1, twitch: 1.3, itch: 1, walk: 2 }[k] || 1, id); } return id;
+  if (!free) { w.z -= cost; w.heatOf[k] = (w.heatOf[k] || 0) + 1; w.used++; if (w.stage >= 5) sim.lucid({ hum: 0, warm: .8, cold: .8, drool: .7, mumble: 1.6, hand: 3.2, crumb: 2.2, night: 2.6, bless: 1.4, snore: 1.1, twitch: 1.3, itch: 1, walk: 2 }[k] || 1, id); contempt(sim, k, id); } return id;
 }
 const near = (sim, q, r = 1) => { let s = new Set([q]), f = [q]; for (let i = 0; i < r; i++) { f = f.flatMap(x => sim.geo.provs[x].nb).filter(x => !s.has(x)); f.forEach(x => s.add(x)); } return [...s]; };
 const who = opt => opt.free ? 'Without meaning to, you' : 'You';
