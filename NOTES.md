@@ -10,7 +10,7 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 - `src/life` genomes and ecology. `src/culture` languages, peoples, nations, faiths, technology. `src/god/powers.js` everything you can do.
 - `src/story` the narrator. `lines.js` holds the pools of sentences, used through `sim.tell(pool, {...})`, which picks the least used one. `books.js` writes the books, `odd.js` the anomalies, `monsters.js`, `prayers.js`, `space.js`, `thoughts.js` (what a citizen is thinking).
 - `src/ui/main.js` the interface. `globe.js` WebGL, `diorama.js` the close view, `walk.js` sleepwalking, `journal.js` the panel, `fx.js` what the powers look like, `lids.js` the eyelids, `nest.js` the dreams inside the dream (level 1 a citizen's, level 2 an animal's, level 3 a bedroom with a clock that tells the real time).
-- `src/god/whisper.js` what you can put in somebody's dream, and what it does to history. `src/god/big.js` the five big dreams (cat, pillow, somebody, sock, everyone) and what the cat does afterwards; `src/god/outside.js` is the room leaking in (window width, sound off, offline, battery, hour, date; see `leak` in `main.js`). `src/ui/cat.js` draws the cat. `src/ui/table.js` is the long table of the last big dream, and what the guests say; it plugs in where `nest.js` does (`app.nest`, with `table: 1`).
+- `src/god/whisper.js` what you can put in somebody's dream, and what it does to history. `src/god/big.js` the five big dreams (cat, pillow, somebody, sock, everyone) and what the cat does afterwards; `src/god/outside.js` is the room leaking in (window width, sound off, offline, battery, hour, date; see `leak` in `main.js`). `src/ui/cat.js` draws the cat. `src/ui/postcard.js` saves the near view as a picture. `src/ui/table.js` is the long table of the last big dream, and what the guests say; it plugs in where `nest.js` does (`app.nest`, with `table: 1`).
 - `src/night.json` the dream that ships with the game. To make another: `TURN=9 NOTE="..." node tools/dream.mjs christmas 4600 cheese 1700 src/night.json`.
 
 ## Rules worth keeping
@@ -21,6 +21,7 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 
 ## Checks
 - `npm test` (about 5 s; the files in `test/` run side by side), `node tools/soak.mjs from to ticks` (several ranges side by side), `tools/play.mjs`, `play2.mjs`, `play3.mjs` (each under a minute, through the real interface).
+- `node tools/sweep.mjs` (about 25 s) leans over every place in eight worlds at three window sizes and reports drawing errors. `PAGE=` points it at another build.
 - `play3` clears the knock that the shipped night opens with, otherwise its dialog covers everything.
 
 ## Backlog
