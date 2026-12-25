@@ -1,3 +1,54 @@
 # While You Slept
 
 You are a god, and you are asleep. This is what you are dreaming.
+
+![The world, seen through an eye that is mostly shut](docs/eye.jpg)
+
+An idle god game in one HTML file. Open `play.html` in a browser. There is nothing to install and it never goes online.
+
+## What it is
+
+The planet is the iris of a sleeping eye, and your body is its physics. Oceans are drool. Meteors are biscuit crumbs. Storms are snoring. Animals evolve in the warm shallows, some of them work out how to talk, and then they look up and try to explain you. They are usually wrong, and they found churches on it.
+
+You can leave it alone. It carries on when the tab is shut, and tells you what you missed when you come back.
+
+Everything in it is made by the simulation: the continents, the animals, the languages, the borders, the religions, the books and the arguments. Almost any line of the story has a **Why?** next to it. Keep asking and you end up at either a volcano or something you did in your sleep.
+
+![A town at dusk, with its people about](docs/town.jpg)
+
+## Things to try
+
+- **Drool**, then **Itch**. That is how a world starts.
+- **Sleepwalk.** Pick an animal and be it for a minute. What you do decides what its descendants are like. If you spend the minute hiding, they get better at hiding.
+- **Mumble** at a city, wait a hundred years, then look under Faiths to see what they decided you meant.
+- **Dangle a hand** out of the bed.
+- Click a town to lean in, and click the people in it.
+- Meddle too much and they start to suspect. When the eye in the corner is wide open, they knock.
+- Wake up, keep one thing, and dream again. Somebody in the next world will dig it up.
+
+What you have before bed changes the night. Cheese is not a sensible choice.
+
+![A faith, what it believes, and what really happened](docs/faith.jpg)
+
+![Being an Antlered grumble](docs/walk.jpg)
+
+## A night is already in there
+
+The first time you open the game there is a world waiting, called Christmas, which has already been dreamt for nearly 2,000 years. Look round it, or put it on the shelf and start your own.
+
+## Controls
+
+Drag to turn the world, scroll to move closer, click a place to visit it. In a sleepwalk use the arrows or A and D, up to jump and down to curl up. On a phone, hold the side you want to go to. The same word in "Dream of", with the same thing before bed, always gives the same world.
+
+## Working on it
+
+```
+npm install
+npm run build     # writes play.html
+npm test          # simulation tests
+node tools/play.mjs    # plays the opening minutes through the real interface
+node tools/play2.mjs   # plays a whole night, a morning, and the start of the next one
+node tools/soak.mjs 0 8 2600   # runs eight worlds at random and looks for broken ones
+```
+
+The browser tools use an installed Chrome. `docs/DESIGN.md` explains the ideas and `NOTES.md` says where things are.
