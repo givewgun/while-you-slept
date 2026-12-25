@@ -61,9 +61,13 @@ Press on a star and drag to another, and you have made a constellation. Every co
 
 ![Joining up the stars](docs/stars.jpg)
 
-Once somebody down there has invented lamps there is a radio. Turn the dial and you get the news, the anthem, a caller who has seen a foot, and the forecast for the whole of your body. Two of the stations are not from there.
+Once somebody down there has invented radio you can listen in. Turn the dial and you get the news, the anthem, a caller who has seen a foot, and the forecast for the whole of your body. Two of the stations are not from there.
 
 ![The radio](docs/radio.jpg)
+
+Cities with a lens have a telescope. They have mapped the whole sky and named everything in it. Your clock is up there, and it is right.
+
+![Looking up through the telescope](docs/scope.jpg)
 
 Every capital that can print has a museum, full of things you did. They have been dug up, dusted and explained, and every card is wrong. Tap a case to turn its card over.
 
