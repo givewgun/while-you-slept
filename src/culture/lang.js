@@ -41,8 +41,9 @@ export function compound(L, rng, a, b) { // -> { name, gloss }
   s = s.replace(/^[-']+|[-']+$/g, '');
   return { name: s.split('-').map(cap).join('-'), gloss: b ? `${a}-${b}` : a };
 }
+const PLAIN = /^(the|and|but|her|him|his|she|they|them|you|your|our|its|for|not|was|are|has|had|who|why|how|this|that|then|than|with|from|here|there|one|two|too|also|all|any|none|some|yes|now|out|off|god|lord|soup)$/i;
 export function personName(L, rng) {
-  for (let k = 0; k < 10; k++) { let s = root(L, rng, rng.chance(.6) ? 2 : 1); if (rng.chance(.55) || s.length < 3) s = s.replace(/[aeiouöü]+$/, '') + rng.pick(L.ends); s = tidy(s); if (s.length > 2 && s.length < 10 && !RUDE.test(s)) return cap(s); }
+  for (let k = 0; k < 10; k++) { let s = root(L, rng, rng.chance(.6) ? 2 : 1); if (rng.chance(.55) || s.length < 3) s = s.replace(/[aeiouöü]+$/, '') + rng.pick(L.ends); s = tidy(s); if (s.length > 2 && s.length < 10 && !RUDE.test(s) && !PLAIN.test(s)) return cap(s); }
   return cap(root(L, rng, 2));
 }
 function pickLaws(rng, words, n) { const heavy = words.join('').replace(/[^öü]/g, '').length > words.length * .5, ok = LAWS.filter(l => (!words.length || words.filter(x => x.search(l[0]) >= 0).length > words.length * .12) && !(heavy && /[öü]/.test(l[1]))); return rng.sample(ok.length ? ok : LAWS, n); }

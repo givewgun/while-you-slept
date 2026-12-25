@@ -151,3 +151,11 @@ dialog { border: 0; padding: 0; background: #3a1c4a; color: var(--ink); border-r
 .tight .mid { grid-template-columns: minmax(0, 1fr); } .ev > .when { grid-column: 1; grid-row: 1; }
 #out .nb > span { color: var(--ink); text-shadow: 0 1px 6px #26123a, 0 0 3px #26123a; white-space: nowrap; }
 .small #out .nb { max-width: 100vw; overflow-x: auto; padding: 0 12px; box-sizing: border-box; scrollbar-width: none; } .small #out .nb > span { display: none; } .small #out .nb button { white-space: nowrap; flex: none; } .small #line { font-size: 1.04rem; }
+
+/* inside somebody else's dream */
+.nesting #tray, .nesting #pray, .nesting footer .br, .nesting .sp { visibility: hidden; } .nesting #line { min-height: 0; } .nesting .mid { transform: translateY(-34px); }
+#bubble .peek { display: block; margin-top: 6px; padding: 5px 14px; border-radius: 16px; background: var(--plum, #6a3578); color: #fff; font: 700 .95rem var(--ui); } #bubble .peek:hover { background: #55294f; }
+.shows { position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 8px; } .shows > p { margin: 0; color: var(--dim); } .offers { display: flex; justify-content: center; gap: 8px; padding: 0 14px; }
+.offer { display: grid; align-content: start; gap: 2px; width: 206px; padding: 10px 14px 9px; border-radius: 18px; background: #2a123c; text-align: left; } .offer:hover:not(:disabled) { background: #45205a; } .offer:disabled { opacity: .5; } .offer b { font: 600 1.08rem var(--big); color: var(--ink); } .offer small { color: var(--dim); line-height: 1.2; font-size: .9rem; } .offer i { font: 600 .95rem var(--big); color: var(--butter); }
+.small .offers { overflow-x: auto; justify-content: flex-start; max-width: 100vw; box-sizing: border-box; scrollbar-width: none; } .small .offer { width: 158px; flex: none; } .small.nesting .mid, .nesting .small .mid { transform: translateY(-60px); }
+.doors { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .small.nesting .mid, .nesting .small .mid { transform: translateY(-86px); } .nesting .small #line, .small.nesting #line { font-size: 1rem; }

@@ -21,6 +21,7 @@ Everything in it is made by the simulation: the continents, the animals, the lan
 - **Drool**, then **Itch**. That is how a world starts.
 - **Sleepwalk.** Pick an animal and be it for a minute. What you do decides what its descendants are like. If you spend the minute hiding, they get better at hiding.
 - **Mumble** at a city, wait a hundred years, then look under Faiths to see what they decided you meant.
+- Click somebody in a town and **look into their dream**. You are in it. So is something asleep.
 - **Dangle a hand** out of the bed.
 - Click a town to lean in, and click the people in it.
 - Meddle too much and they start to suspect. When the eye in the corner is wide open, they knock.
