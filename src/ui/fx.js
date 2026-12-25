@@ -1,4 +1,5 @@
 // Everything that happens in the air between you and the world: crumbs, hands, feet, labels, loose Zs.
+import { heart } from './home.js';
 import { drawNightcap } from './court.js';
 import { drawCat, drawSock } from './cat.js';
 import { clamp, lerp } from '../core/rng.js';
@@ -23,7 +24,7 @@ export class FX {
     if (w.hat && !app.film) { x.save(); const a = .36; x.translate(cx + Math.sin(a) * R * .95, cy - Math.cos(a) * R * .95); x.rotate(a); drawNightcap(x, R, w.hat.hue, still ? 0 : this.t); x.restore(); }
     // monsters stand on the world where they are
     for (const m of app.film ? [] : w.monsters) { const p = this.at(m.p); if (!p.vis) continue; x.save(); x.translate(p.x, p.y + 6); x.globalAlpha = clamp((p.z - .28) * 4); drawCreature(x, m.g, { s: 62 * G.zoom ** .5, t: this.t, seed: m.id }); x.restore(); }
-    if (w.epoch === 'years' && app.view === 'globe' && !app.film) this.labels(W);
+    if (w.epoch === 'years' && app.view === 'globe' && !app.film) { this.labels(W); const k = app.sim.w.kin, q = k && app.sim.w.people[k.cur].prov; if (k) { const p = this.at(q); if (p.vis && p.z > .3) heart(this.x, p.x, p.y + 5 + Math.sin(performance.now() / 600), 7); } }
     // loose sleep
     this.nextZ -= dt; if (this.nextZ < 0 && w.stage >= 3 && app.view === 'globe' && !document.hidden && this.zs.length < 5) { this.nextZ = 5 + Math.random() * 6; const q = w.epoch === 'years' ? app.sim.anyCityQuiet() : Math.floor(Math.random() * geo.provs.length), p = this.at(q); if (p.vis) this.zs.push({ x: p.x, y: p.y, X: p.x, Y: p.y, t: 0, s: 20 + Math.random() * 12, v: Math.ceil(app.sim.income() * (9 + Math.random() * 8)), sd: Math.random() * 9 }); }
     for (const z of this.zs) { z.t += dt; const k = z.t / 13; z.X = z.x + Math.sin(z.t * .9 + z.sd) * 16 + (z.x - cx) * k * .5; z.Y = z.y - z.t * 15; x.save(); x.translate(z.X, z.Y); x.rotate(Math.sin(z.t * .7 + z.sd) * .22 - .1); x.globalAlpha = clamp(z.t * 2) * clamp((1 - k) * 4); x.font = `600 ${z.s * lerp(.8, 1.25, k)}px DynaPuff`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 6; x.strokeStyle = 'rgba(40,16,58,.75)'; x.strokeText('Z', 0, 0); x.fillStyle = '#ffd873'; x.fillText('Z', 0, 0); x.restore(); } this.zs = this.zs.filter(z => z.t < 13);
