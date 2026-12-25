@@ -22,12 +22,13 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 ## Checks
 - `npm test` (about 5 s; the files in `test/` run side by side), `node tools/soak.mjs from to ticks` (several ranges side by side), `tools/play.mjs`, `play2.mjs`, `play3.mjs` (each under a minute, through the real interface).
 - `node tools/sweep.mjs` (about 25 s) leans over every place in eight worlds at three window sizes and reports drawing errors. `PAGE=` points it at another build.
+- `node tools/monkey.mjs [seconds] [seed]` prods six pages at random and reports errors and dead ends.
 - `play3` clears the knock that the shipped night opens with, otherwise its dialog covers everything.
 
 ## Backlog
-- Economy: by the Age of Leaving there is far more Z than there is to spend. Showing people things in dreams helps; it may need more.
-- Saves of old worlds are large (about 1.5 MB at year 3,600). Old minor events could be thinned.
-- Not yet looked at by eye on a phone: the digest, the journal's language page, sleepwalking after the layout changes.
+- Saves of old worlds are about 1.5 MB at year 3,600 and 6 MB at year 23,000, nearly all of it people. Saving still takes about 10 ms, so nothing has been done about it.
+- Big dreams (72,000 Z for all five) are what late sleep is for. After that there is still a surplus.
+- Ideas not started: a second cat; letters between nations; the paper reporting on the other paper.
 
 ## Screenshots
 `node tools/shots.mjs tools/readme-shots.json` retakes the README pictures. The same tool takes any list of views.
