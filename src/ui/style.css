@@ -73,7 +73,7 @@ body.dawn #lids { filter: saturate(1.5) brightness(1.55) hue-rotate(18deg); tran
 .zz b { font: 600 2.1rem/1 var(--big); font-variant-numeric: tabular-nums; } .bigz { font: 700 2.1rem/1 var(--big); color: var(--butter); display: inline-block; transform: rotate(-9deg); } .zz small { grid-column: 1 / -1; font-size: 1rem; color: var(--dim); margin-top: 3px; }
 .sp { display: flex; justify-content: flex-end; gap: 2px; margin-top: 9px; }
 .sp button { width: 42px; height: 34px; display: grid; place-items: center; border-radius: 17px; } .sp svg { width: 30px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; opacity: .72; } .sp svg .f { fill: currentColor; }
-.sp button:hover { background: #ffffff1a; } .sp button[aria-pressed=true] { background: #1f0d30; } .sp button[aria-pressed=true] svg { opacity: 1; stroke: var(--butter); }
+.sp button[hidden] { display: none; } .sp button:hover { background: #ffffff1a; } .sp button[aria-pressed=true] { background: #1f0d30; } .sp button[aria-pressed=true] svg { opacity: 1; stroke: var(--butter); }
 .snd { margin-left: 8px; }
 footer { position: absolute; left: 0; right: var(--sheet); bottom: 0; padding: 0 22px 16px; display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 880px) minmax(130px, 1fr); align-items: end; gap: 16px; transition: right .5s cubic-bezier(.2,.8,.2,1); }
 .mid { display: grid; justify-items: center; gap: 12px; min-width: 0; }
