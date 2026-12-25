@@ -1,5 +1,5 @@
 // Who eats whom, where, and what they turn into because of it.
-import { bell, clamp, cap } from '../core/rng.js';
+import { bell, clamp, cap , pl } from '../core/rng.js';
 import { firstGenome, mutate, nameSpecies, nounFor, adjFor, express, form, bound } from './genome.js';
 
 const MAXLIVE = 30;
@@ -47,8 +47,8 @@ export function extinct(sim, s, why, cause) {
   const big = s.peak > 14 || s.sapient;
   if (big) sim.log({ type: 'extinct', w: s.peak > 34 ? 3 : 2, a: ['S' + s.id], c: cause ?? w.lastDoom ?? null, text: sim.say('e190', [
     `The last {S${s.id}|${s.name}} died ${why}. It had no way of knowing it was the last, though it had noticed the quiet.`,
-    `There were no more {S${s.id}|${s.name}s} after this. They went ${why}.`,
-    `{S${s.id}|${s.name}s} ended ${why}, having been a perfectly good idea for ${s.died - s.born} million years.`]) });
+    `There were no more {S${s.id}|${pl(s.name)}} after this. They went ${why}.`,
+    `{S${s.id}|${pl(s.name)}} ended ${why}, having been a perfectly good idea for ${s.died - s.born} million years.`]) });
 }
 
 export function ecoTick(sim, dt = 1) {

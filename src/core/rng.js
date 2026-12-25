@@ -50,6 +50,7 @@ export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return 
 export const bell = (x, m, w) => Math.exp(-((x - m) * (x - m)) / (2 * w * w));
 export const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 export const an = s => (/^[aeiouâêîôûäëïöüáéíóúàèìòù]/i.test(s) && !/^(uni|one|eu)/i.test(s) ? 'an ' : 'a ') + s;
+export const pl = s => /(s|x|z|ch|sh)$/i.test(s) ? s + 'es' : /[^aeiou]y$/i.test(s) ? s.slice(0, -1) + 'ies' : s + 's';
 export const list = (a) => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 export const num = n => n <= 12 && n >= 0 && Number.isInteger(n) ? NUM[n] : Math.round(n).toLocaleString('en-US');

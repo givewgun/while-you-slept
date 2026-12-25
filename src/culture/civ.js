@@ -1,5 +1,5 @@
 // Peoples, provinces, cities, crowns, borders, wars and collapses. One call per year.
-import { clamp, cap, an, num, people as fmtPop, bell, list } from '../core/rng.js';
+import { clamp, cap, an, num, people as fmtPop, bell, list , pl } from '../core/rng.js';
 import { TEMPER, express, bound } from '../life/genome.js';
 import { newLang, daughter, compound, personName, word, shift, root } from './lang.js';
 import { TECH, TID, AGES, effects, nextTech } from './tech.js';
@@ -83,8 +83,8 @@ export function awaken(sim, sp, cause) {
   const cul = makeCulture(sim, sp), pv = w.pv[q]; pv.pop = 3; pv.cul = cul.id;
   const L = w.langs[cul.lang], wd = word(L, rng, 'sleep');
   const id = sim.log({ type: 'word', w: 5, p: q, c: cause ?? sp.awoke ?? null, a: ['S' + sp.id, 'C' + cul.id], text: first
-    ? `One of the {S${sp.id}|${sp.name}s}, resting ${e.eyes ? 'with its ' + (e.eyes === 1 ? 'eye' : num(e.eyes) + ' eyes') + ' half shut' : 'in the dark it had always lived in'}, pointed at another that would not get up and said “${wd}”. It meant asleep. It was the first word. They are the {C${cul.id}|${cul.name}} now, and time, noticing it is being watched, slows down.`
-    : `The {S${sp.id}|${sp.name}s} have been listening. This year they answered. They call themselves the {C${cul.id}|${cul.name}}, and there are now ${num(w.sapients.length)} kinds of someone in the world.` });
+    ? `One of the {S${sp.id}|${pl(sp.name)}}, resting ${e.eyes ? 'with its ' + (e.eyes === 1 ? 'eye' : num(e.eyes) + ' eyes') + ' half shut' : 'in the dark it had always lived in'}, pointed at another that would not get up and said “${wd}”. It meant asleep. It was the first word. They are the {C${cul.id}|${cul.name}} now, and time, noticing it is being watched, slows down.`
+    : `The {S${sp.id}|${pl(sp.name)}} have been listening. This year they answered. They call themselves the {C${cul.id}|${cul.name}}, and there are now ${num(w.sapients.length)} kinds of someone in the world.` });
   const pol = makePolity(sim, { cul, provs: [q], tech: [] }); w.firsts.word = w.firsts.word || id;
   w.lastWord = w.year; return pol;
 }
@@ -176,7 +176,7 @@ function govern(sim, pol, L) {
   sim.log({ type: 'gov', w: w.firsts['g' + to] ? (pol.pop > 3000 ? 2 : 1) : 3, p: pol.cap, a: ['N' + pol.id, 'P' + L.id], c: null, text: `${how} ${to === 'republic' || to === 'union' || to === 'order' || to === 'temple' ? sim.tell('now', { n: the(pol) }) : ''}`.trim() }); w.firsts['g' + to] = 1; pol.stab += .1;
 }
 
-export function beastName(sim, pol) { const { w } = sim; if (pol.beast === undefined || !w.species[pol.beast]?.pop) { const o = w.species.filter(s => s.pop && !s.sapient && s.g.land > .4 && s.g.diet < .6 && s.g.size > .12); const b = sim.rng.weighted(o, s => .02 + pol.provs.reduce((a, q) => a + s.pop[q], 0)); pol.beast = b ? b.id : -1; } const b = w.species[pol.beast]; return b ? `{S${b.id}|${b.name}s}` : 'animals'; }
+export function beastName(sim, pol) { const { w } = sim; if (pol.beast === undefined || !w.species[pol.beast]?.pop) { const o = w.species.filter(s => s.pop && !s.sapient && s.g.land > .4 && s.g.diet < .6 && s.g.size > .12); const b = sim.rng.weighted(o, s => .02 + pol.provs.reduce((a, q) => a + s.pop[q], 0)); pol.beast = b ? b.id : -1; } const b = w.species[pol.beast]; return b ? `{S${b.id}|${pl(b.name)}}` : 'animals'; }
 
 export function learn(sim, pol, i, cause, from, by) {
   const { w, rng } = sim, T = TECH[i]; if (pol.tech.includes(i)) return; pol.tech.push(i); pol.fx = effects(pol.tech); w.dirty = 1;

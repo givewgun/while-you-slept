@@ -1,6 +1,6 @@
 // The dream itself: one object of state (w), one step function, no knowledge of any screen.
 import { LINES } from './story/lines.js';
-import { RNG, fork, clamp, cap, num, people as fmtPop, list } from './core/rng.js';
+import { RNG, fork, clamp, cap, num, people as fmtPop, list , pl } from './core/rng.js';
 import { makeGeo } from './world/geo.js';
 import { ecoTick, evolve, living, suit, speciate } from './life/ecology.js';
 import { express, ITCHES, bound } from './life/genome.js';
@@ -88,7 +88,7 @@ export class Sim {
     if (e.arms) go('hands', `The ${nm} has hands. It picks up a stone, puts it down, and picks it up again. You can feel this one mattering.`);
     if (s.g.size > .8) go('huge', `The ${nm} is now the largest thing that has ever lived, and moves like somebody carrying a piano.`);
     if (s.g.brain > .4) go('thought', `The ${nm} has begun to look at the horizon as if it owed it money.`);
-    if (!t) { wt = 1; const par = w.species[s.par]; t = rng.pick([`Some {S${par.id}|${par.name}s} in ${V(this, prov)} stop looking like the others. Call them ${nm}s.`, `The ${nm} parts ways with the {S${par.id}|${par.name}}, on good terms.`, `A new thing in ${V(this, prov)}: the ${nm}.`]); }
+    if (!t) { wt = 1; const par = w.species[s.par]; t = rng.pick([`Some {S${par.id}|${pl(par.name)}} in ${V(this, prov)} stop looking like the others. Call them ${nm}s.`, `The ${nm} parts ways with the {S${par.id}|${par.name}}, on good terms.`, `A new thing in ${V(this, prov)}: the ${nm}.`]); }
     s.ev = this.log({ type: 'species', w: wt, p: prov, c: cause ?? (w.deep - w.lastDoomT < 40 ? w.lastDoom : null), a: [id], text: t });
   }
   use(k, prov, opt) { return use(this, k, prov, opt); }
@@ -148,7 +148,7 @@ export class Sim {
     while (z.size < n && front.length) { const q = front.shift(); for (const m of geo.provs[q].lnb.concat(rng.chance(.4) ? geo.provs[q].over : [])) if (!z.has(m) && w.pv[m].pop > 1 && rng.chance(.7)) { z.add(m); front.push(m); } }
     const nm = `the ${rng.pick(['Yawning', 'Grey', 'Whispering', 'Counting', 'Dancing', 'Polite', 'Spotted', 'Falling', 'Backwards', 'Blue', 'Giggling'])} ${rng.pick(['Sickness', 'Cough', 'Fever', 'Sleep', 'Itch', 'Pox'])}`; const id0 = w.evN; const pols = new Set();
     for (const q of z) { const pv = w.pv[q], o = w.polities[pv.own], k = o ? (o.tech.includes(TID.germ) ? .15 : o.tech.includes(TID.heal) ? .6 : 1) : 1, d = pv.pop * bad * k * rng.range(.5, 1.2); pv.pop -= d; dead += d; pv.zeal = clamp(pv.zeal + .2); if (o) pols.add(o); }
-    const id = this.log({ type: 'plague', w: dead > 40 ? 4 : 3, p: q0, a: [...pols].slice(0, 4).map(o => 'N' + o.id), text: `${cap(nm)} starts in ${V(this, q0)} and visits ${num(z.size)} province${z.size > 1 ? 's' : ''}. ${cap(fmtPop(dead))} die. ${this.tell('plague')}` }); for (const o of pols) { o.stab -= .1; o.lastBad = id; } for (const q of z) w.pv[q].lastC = id; this.pray('plague', q0, id); return id;
+    const id = this.log({ type: 'plague', w: dead > Math.max(40, w.pop * .012) ? 4 : dead > 40 ? 3 : 2, p: q0, a: [...pols].slice(0, 4).map(o => 'N' + o.id), text: `${cap(nm)} starts in ${V(this, q0)} and visits ${num(z.size)} province${z.size > 1 ? 's' : ''}. ${cap(fmtPop(dead))} die. ${this.tell('plague')}` }); for (const o of pols) { o.stab -= .1; o.lastBad = id; } for (const q of z) w.pv[q].lastC = id; this.pray('plague', q0, id); return id;
   }
   pray(k, q, ev) { this.prayAbout = { k, q, ev }; }
   // ---- they know
@@ -167,7 +167,7 @@ export class Sim {
     for (const p of w.people) if (p.died && w.year - p.died > 400 && p.fame < 2 && p.deeds.length > 1) p.deeds = p.deeds.slice(0, 1);
   }
   // ---- memory
-  save() { const r = x => Math.round(x * 1000) / 1000; const w = { ...this.w, rng: this.rng.s }; w.species = w.species.map(s => { const pop = s.pop ? [] : null; if (pop) s.pop.forEach((x, i) => { if (r(x) > 0) pop.push(i, r(x)); }); const g = {}; for (const k in s.g) g[k] = r(s.g[k]); return { ...s, g, pop, tot: r(s.tot) }; }); w.pv = w.pv.map(v => ({ ...v, plant: r(v.plant), pop: r(v.pop), zeal: r(v.zeal), awe: r(v.awe), fert: r(v.fert), scorch: r(v.scorch), K: undefined })); w.polities = w.polities.map(p => ({ ...p, fx: undefined, nbs: undefined, nbT: undefined, rel: p.died ? {} : Object.fromEntries(Object.entries(p.rel).filter(([i]) => !this.w.polities[i].died).map(([i, x]) => [i, r(x)])), lore: r(p.lore), gold: r(p.gold), stab: r(p.stab), pop: r(p.pop) })); return JSON.stringify(w); }
+  save() { const r = x => Math.round(x * 1000) / 1000; const w = { ...this.w, dirty: undefined, rng: this.rng.s }; w.species = w.species.map(s => { const pop = s.pop ? [] : null; if (pop) s.pop.forEach((x, i) => { if (r(x) > 0) pop.push(i, r(x)); }); const g = {}; for (const k in s.g) g[k] = r(s.g[k]); return { ...s, g, pop, tot: r(s.tot) }; }); w.pv = w.pv.map(v => ({ ...v, plant: r(v.plant), pop: r(v.pop), zeal: r(v.zeal), awe: r(v.awe), fert: r(v.fert), scorch: r(v.scorch), K: undefined })); w.polities = w.polities.map(p => ({ ...p, fx: undefined, nbs: undefined, nbT: undefined, rel: p.died ? {} : Object.fromEntries(Object.entries(p.rel).filter(([i]) => !this.w.polities[i].died).map(([i, x]) => [i, r(x)])), lore: r(p.lore), gold: r(p.gold), stab: r(p.stab), pop: r(p.pop) })); return JSON.stringify(w); }
   load(s) { const w = typeof s === 'string' ? JSON.parse(s) : s; this.rng = new RNG(0); this.rng.s = w.rng; this.w = w; this.build(); const n = this.geo.provs.length; for (const s2 of w.species) if (s2.pop) { const a = new Float32Array(n); for (let i = 0; i < s2.pop.length; i += 2) a[s2.pop[i]] = s2.pop[i + 1]; s2.pop = a; } for (const p of w.polities) p.fx = civ.fx(p.tech); w.dirty = 1; }
 }
 const capText = t => t.replace(/^(\{[A-Z]\d+\|)?([a-zà-ÿ])/, (_, a, b) => (a || '') + b.toUpperCase());
