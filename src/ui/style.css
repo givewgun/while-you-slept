@@ -148,3 +148,4 @@ dialog { border: 0; padding: 0; background: #3a1c4a; color: var(--ink); border-r
 #line { position: relative; } #line::before { content: ""; position: absolute; inset: -14px -40px -6px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, #3b2046b8, #3b204600); }
 .itch[aria-pressed=true] { outline: 3px solid var(--butter); background: #45206a; } #title .three { max-width: 860px; }
 .tight footer, .tight .mid { min-width: 0; max-width: 100%; } .tight footer { grid-template-columns: minmax(0, 1fr) auto; } .tight #tray { display: flex; }
+.tight .mid { grid-template-columns: minmax(0, 1fr); } .ev > .when { grid-column: 1; grid-row: 1; }
