@@ -45,6 +45,8 @@ What you have before bed changes the night. Cheese is not a sensible choice.
 
 ![A faith, what it believes, and what really happened](docs/faith.jpg)
 
+Every nation has an anthem in its own language, about things that really happened to it, and you can have it sung to you. A nation that broke away keeps the old tune and spoils it slightly.
+
 Every faith also has a picture of you, made in its own image and doing whatever you did to it: on a cave wall, over an altar or on a poster, depending on the century.
 
 ![Five gods, all of them you](docs/gods.jpg)

@@ -171,3 +171,4 @@ dialog { border: 0; padding: 0; background: #3a1c4a; color: var(--ink); border-r
 .blurb { text-wrap: balance; }
 .nap { position: fixed; left: 50%; bottom: 2.2vh; transform: translateX(-50%); padding: 0; background: none; border-radius: 40px; } .nap canvas { display: block; width: 260px; height: 150px; } .nap:hover { background: none; }
 figure.icon { margin: 16px auto 8px; text-align: center; max-width: 300px; } figure.icon canvas { width: 250px; height: auto; display: block; margin: 0 auto 8px; } figure.icon figcaption { font-size: .98rem; }
+.anthem { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; gap: 10px; } .anthem p { font-size: 1.22rem; margin: 0; } .anthem span { border-radius: 6px; padding: 0 2px; margin: 0 -2px; } .anthem span.on { background: var(--butter); } .anthem small { font-size: .98rem; } .anthem .why { text-align: left; }
