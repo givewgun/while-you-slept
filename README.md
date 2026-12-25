@@ -33,6 +33,8 @@ What you have before bed changes the night. Cheese is not a sensible choice.
 
 ![The cat, asleep behind a city](docs/cat.jpg)
 
+![Everyone at once, the living and the dead, at one long table](docs/table.jpg)
+
 ![Inside somebody’s dream, where you are the weather](docs/dream.jpg)
 
 ![A faith, what it believes, and what really happened](docs/faith.jpg)

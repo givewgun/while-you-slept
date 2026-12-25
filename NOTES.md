@@ -10,7 +10,7 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 - `src/life` genomes and ecology. `src/culture` languages, peoples, nations, faiths, technology. `src/god/powers.js` everything you can do.
 - `src/story` the narrator. `lines.js` holds the pools of sentences, used through `sim.tell(pool, {...})`, which picks the least used one. `books.js` writes the books, `odd.js` the anomalies, `monsters.js`, `prayers.js`, `space.js`, `thoughts.js` (what a citizen is thinking).
 - `src/ui/main.js` the interface. `globe.js` WebGL, `diorama.js` the close view, `walk.js` sleepwalking, `journal.js` the panel, `fx.js` what the powers look like, `lids.js` the eyelids, `nest.js` the dreams inside the dream (level 1 a citizen's, level 2 an animal's, level 3 a bedroom with a clock that tells the real time).
-- `src/god/whisper.js` what you can put in somebody's dream, and what it does to history. `src/god/big.js` the five big dreams (cat, pillow, somebody, sock, everyone) and what the cat does afterwards; `src/ui/cat.js` draws it.
+- `src/god/whisper.js` what you can put in somebody's dream, and what it does to history. `src/god/big.js` the five big dreams (cat, pillow, somebody, sock, everyone) and what the cat does afterwards; `src/ui/cat.js` draws it. `src/ui/table.js` is the long table of the last big dream, and what the guests say; it plugs in where `nest.js` does (`app.nest`, with `table: 1`).
 - `src/night.json` the dream that ships with the game. To make another: `TURN=9 NOTE="..." node tools/dream.mjs christmas 4600 cheese 1700 src/night.json`.
 
 ## Rules worth keeping
@@ -25,7 +25,7 @@ Playable from bare rock to waking up, and on to the next night. All of it is in 
 
 ## Backlog
 - Economy: by the Age of Leaving there is far more Z than there is to spend. Showing people things in dreams helps; it may need more.
-- Saves of old worlds are large. Old minor events could be thinned.
+- Saves of old worlds are large (about 1.5 MB at year 3,600). Old minor events could be thinned.
 - Not yet looked at by eye on a phone: the digest, the journal's language page, sleepwalking after the layout changes.
 
 ## Screenshots
