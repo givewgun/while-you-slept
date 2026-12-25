@@ -20,3 +20,8 @@ test('rulers write to each other only while they rule, and only about what happe
     const before = s.save(); for (const p of s.w.polities) for (const j of pairs(s, p.id)) { const L = letters(s, p.id, j); assert.deepEqual(L.letters, letters(s, j, p.id).letters); let y = -1; for (const l of L.letters) { n++; assert.ok(l.y >= y); y = l.y; const a = s.w.people[l.by], b = s.w.people[l.dear]; assert.ok(a.pol === l.from && b.pol === l.to && a.crowned <= l.y && (!a.died || a.died >= l.y)); assert.ok(s.ev(l.ev).a.includes('N' + l.from) && s.ev(l.ev).a.includes('N' + l.to)); assert.ok(!/undefined|\$|\{|NaN/.test(l.text + l.ps + l.end + (l.reply?.text || ''))); } } assert.equal(s.save(), before); }
   assert.ok(n > 20, 'only ' + n + ' letters');
 });
+
+test('every paper has a cartoon with a caption', async () => {
+  const { toon } = await import('../src/ui/toon.js'), { paper, hasPress } = await import('../src/story/paper.js'), { Sim } = await import('../src/sim.js'); const s = new Sim('inky', { snack: 'cheese' }); s.use('drool', 0); let n = 0; const seen = new Set();
+  for (let i = 0; i < 2600; i++) { if (s.w.stage === 2) s.use('itch', 0); if (s.w.knock) s.answer('roll'); s.step(); if (i % 60) continue; const q = s.w.polities.filter(p => !p.died).map(p => p.cap).find(q => hasPress(s, q)); if (q === undefined) continue; const P = paper(s, q); n++; seen.add(P.toon.k); assert.ok(P.toon.cap.startsWith('“')); assert.ok(toon(P.toon.k, P.hue).endsWith('</svg>')); for (const x of P.stories) assert.ok(!/undefined|\$[a-z]/.test(x.head), x.head); } assert.ok(n > 3 && seen.size > 1, n + ' ' + [...seen]);
+});
