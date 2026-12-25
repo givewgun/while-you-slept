@@ -27,7 +27,13 @@ Everything in it is made by the simulation: the continents, the animals, the lan
 - Meddle too much and they start to suspect. When the eye in the corner is wide open, they knock.
 - Wake up, keep one thing, and dream again. Somebody in the next world will dig it up.
 
+Later on, when you have been asleep long enough to afford it, you can **dream big**. You may let the cat in.
+
 What you have before bed changes the night. Cheese is not a sensible choice.
+
+![The cat, asleep behind a city](docs/cat.jpg)
+
+![Inside somebody’s dream, where you are the weather](docs/dream.jpg)
 
 ![A faith, what it believes, and what really happened](docs/faith.jpg)
 

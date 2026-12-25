@@ -1,4 +1,5 @@
 // Everything that happens in the air between you and the world: crumbs, hands, feet, labels, loose Zs.
+import { drawCat, drawSock } from './cat.js';
 import { clamp, lerp } from '../core/rng.js';
 import { drawCreature } from './creature.js';
 const TAU = Math.PI * 2, HAND = new Path2D('M14 4h14v14l8 2c4 1 4 6 0 6l-7-1 1 13c0 4-5 4-5 0l-1-10-1 12c0 4-5 4-5 0V29l-2 9c-1 4-5 3-5-1l2-14c-2-5-1-9 1-13z'), CRUMB = new Path2D('M-12 6l4-13 11-5 10 8 1 13-10 6-12-2z');
@@ -10,8 +11,13 @@ export class FX {
   at(q) { const p = this.app.sim.geo.provs[q]; return this.app.globe.project(p.pos, 1.03); }
   catchZ(px, py) { for (const z of this.zs) if (Math.hypot(px - z.X, py - z.Y) < Math.max(26, z.s)) { this.zs.splice(this.zs.indexOf(z), 1); this.pops.push({ X: z.X, Y: z.Y, t: 0, v: z.v }); return z.v; } return 0; }
   overZ(px, py) { return this.zs.some(z => Math.hypot(px - z.X, py - z.Y) < Math.max(26, z.s)); }
+  big(w, G, R, cx, cy, dt, still) { // the cat, and the other sock
+    const { x } = this, geo = this.app.sim.geo, on = (pos, f) => { const p = G.project(pos, 1.02), k = clamp((p.z - .02) * 5); if (k <= 0) return; x.save(); x.globalAlpha = k; x.translate(p.x, p.y); x.rotate(Math.atan2(p.x - cx, -(p.y - cy)) * clamp(Math.hypot(p.x - cx, p.y - cy) / R)); f(); x.restore(); };
+    if (w.sock !== undefined) on(geo.provs[w.sock].pos, () => drawSock(x, R * .17)); const c = w.cat; if (!c) { this.catP = null; return; } const goal = geo.provs[c.p].pos; if (!this.catP || this.catW !== w) { this.catP = [...goal]; this.catW = w; } const d = Math.hypot(...goal.map((g, i) => g - this.catP[i])), far = d > .03; if (far) { const k = Math.min(1, dt * (still ? 99 : .34) / d), was = G.project(this.catP, 1); let n = this.catP.map((v, i) => v + (goal[i] - v) * k); const L = Math.hypot(...n) || 1; this.catP = n.map(v => v / L); const now = G.project(this.catP, 1); if (Math.abs(now.x - was.x) > .05) this.catF = now.x > was.x ? 1 : -1; } else this.catP = [...goal]; on(this.catP, () => drawCat(x, { s: R * .29, t: this.t, hue: c.hue, walk: far && !still ? 1 : 0, face: this.catF || 1 }));
+  }
   frame(dt, still) {
     const { cv, x, app } = this, D = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== Math.round(W * D) || cv.height !== Math.round(H * D)) { cv.width = Math.round(W * D); cv.height = Math.round(H * D); } x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); if (!app.globe.VP || !app.sim) return; const { w, geo } = app.sim, G = app.globe, R = app.R * G.zoom, cx = G.cx * W, cy = G.cy * H; this.t = (this.t || 0) + dt;
+    this.big(w, G, R, cx, cy, dt, still);
     // monsters stand on the world where they are
     for (const m of w.monsters) { const p = this.at(m.p); if (!p.vis) continue; x.save(); x.translate(p.x, p.y + 6); x.globalAlpha = clamp((p.z - .28) * 4); drawCreature(x, m.g, { s: 62 * G.zoom ** .5, t: this.t, seed: m.id }); x.restore(); }
     if (w.epoch === 'years' && app.view === 'globe') this.labels(W);
