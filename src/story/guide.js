@@ -15,12 +15,12 @@ export function shown(g) {
 }
 const LABEL = {
   heads: (v, r) => v.heads > 2 ? 'Three heads. They vote.' : r.pick(['Two heads. Ask both.', 'Two heads, not speaking']),
-  eyes: (v, r) => !v.eyes ? (v.mote ? null : r.pick(['No eyes. Three dots.', 'No eyes. Hums.'])) : v.eyes === 1 ? r.pick(['One eye. It is on you.', 'One eye, well used']) : v.eyes === 2 ? r.pick(['Two eyes, half shut', 'Two eyes. Heavy lids.']) : `${cap(num(v.eyes))} eyes. They take turns.`,
+  eyes: (v, r) => !v.eyes ? (v.mote ? null : r.pick(['No eyes. Three dots.', 'No eyes. Hums.'])) : v.eyes === 1 ? r.pick(['One eye. It is on you.', 'One eye, well used', 'One eye. Winks, or blinks.']) : v.eyes === 2 ? r.pick(['Two eyes, half shut', 'Two eyes. Heavy lids.', 'Two eyes, always tired', 'Two eyes, not on you']) : `${cap(num(v.eyes))} eyes. ${r.pick(['They take turns.', 'One is asleep.'])}`,
   wings: (v, r) => r.pick(['Wings. They do work.', 'Wings, folded badly']), horn: (v, r, g) => g.horn > .7 ? 'Antlers. Do not hang hats.' : r.pick(['Horns. Not a handle.', 'Horns, for show']),
   arms: v => `${cap(num(v.arms * 2))} hands. Mind your buttons.`, shell: (v, r) => r.pick(['Shell. Knock first.', 'Shell. Somebody is in.']), glow: (v, r) => r.pick(['Lit from inside', 'Glows. Good to read by.']),
-  legs: v => `${cap(num(v.legs * 2))} legs${v.legs > 2 ? '. I counted twice.' : v.legs === 1 ? ', both in use' : ', one per corner'}`, neck: () => 'Neck. It goes on a bit.', teeth: (v, r) => r.pick(['Teeth. Not a smile.', 'Teeth, all at the front']), pea: () => 'Mouth, about pea-sized',
-  fins: () => 'Fin. This way up.', tail: (v, r, g) => v.mote ? 'Tail. Never still.' : g.tail > .75 && !v.swim ? 'Tail, with a pompom' : v.swim ? 'Tail. The engine.' : r.pick(['Tail. Follows it about.', 'Tail']), fur: (v, r) => r.pick(['Fur. It comes off on you.', 'Fluff, to the skin']),
-  patt: v => ({ 1: 'Spots. Not a disease.', 2: 'Stripes, like pyjamas', 3: 'Three broad bands', 4: 'Marbled, like endpaper' }[v.patt]), hairs: (v, r, g) => `${cap(num(5 + Math.round(g.fins * 9)))} small hairs, waving`,
+  legs: v => `${cap(num(v.legs * 2))} legs${v.legs > 2 ? '. I counted twice.' : v.legs === 1 ? ', both in use' : ', one per corner'}`, neck: () => 'Neck. It goes on a bit.', teeth: (v, r) => r.pick(['Teeth. Not a smile.', 'Teeth, all at the front']), pea: (v, r) => r.pick(['Mouth, about pea-sized', 'Mouth. Mostly for “oh”.', 'Small mouth. Eats slowly.']),
+  fins: () => 'Fin. This way up.', tail: (v, r, g) => v.mote ? 'Tail. Never still.' : g.tail > .75 && !v.swim ? 'Tail, with a pompom' : v.swim ? r.pick(['Tail. The engine.', 'Tail. Steers, in theory.', 'Tail, for leaving with']) : r.pick(['Tail. Follows it about.', 'Tail']), fur: (v, r) => r.pick(['Fur. It comes off on you.', 'Fluff, to the skin']),
+  patt: (v, r) => r.pick({ 1: ['Spots. Not a disease.', 'Spots. They do not come off.'], 2: ['Stripes, like pyjamas', 'Seven stripes'], 3: ['Three broad bands', 'Bands, like a jumper'], 4: ['Marbled, like endpaper', 'Marbling. Never the same.'] }[v.patt]), hairs: (v, r, g) => `${cap(num(5 + Math.round(g.fins * 9)))} small hairs, waving`,
 };
 const FACE = ['heads', 'horn', 'eyes', 'neck', 'teeth', 'pea'], ORDER = ['heads', 'wings', 'horn', 'shell', 'arms', 'glow', 'eyes', 'neck', 'teeth', 'legs', 'pea', 'hairs', 'patt', 'fins', 'tail', 'fur'];
 export function labels(sim, s, most = 5) { // [part, words], the oddest parts first
@@ -55,7 +55,7 @@ export function apart(a, b) { // sentences about what `a` has and `b` has not; o
   const x = shown(a.g), y = shown(b.g), o = [], B = the(b), n = (k, one, more) => k === 1 ? 'one ' + one : `${num(k)} ${more}`, yes = (k, w) => { if (x[k] !== y[k]) o.push(x[k] ? `This one has ${w}. ${cap(B)} has not` : `${cap(B)} has ${w}. This one has not`); };
   if (x.heads !== y.heads) o.push(`This one has ${n(x.heads, 'head', 'heads')} and ${B} has ${num(y.heads)}`); yes('wings', 'wings'); if (x.legs !== y.legs) o.push(`This one has ${n(x.legs * 2, 'leg', 'legs')} and ${B} has ${num(y.legs * 2).replace('no', 'none')}`); if (x.arms !== y.arms) o.push(`This one has ${n(x.arms * 2, 'hand', 'hands')} and ${B} has ${num(y.arms * 2).replace('no', 'none')}`);
   yes('horn', 'horns'); yes('shell', 'a shell'); if (x.eyes !== y.eyes) o.push(`This one has ${n(x.eyes, 'eye', 'eyes')} and ${B} has ${num(y.eyes).replace('no', 'none')}`); yes('glow', 'a light in it'); if (x.patt !== y.patt && !x.mote && !y.mote) o.push(`This one is ${PATT[x.patt]} and ${B} is ${PATT[y.patt]}`);
-  const k = lengthOf(a.g) / lengthOf(b.g); if (k > 1.35 || k < .74) o.push(`This is the ${k > 1 ? 'larger' : 'smaller'} one, which helps if they are standing together`); if (hueWord(a.g.hue) !== hueWord(b.g.hue)) o.push(`This one is ${hueWord(a.g.hue)} and ${B} is ${hueWord(b.g.hue)}, in a good light`); return o;
+  const k = lengthOf(a.g) / lengthOf(b.g); if (k > 1.35 || k < .74) o.push(`This is the ${k > 1 ? 'larger' : 'smaller'} one, which helps if they are standing together`); if (hueWord(a.g.hue) !== hueWord(b.g.hue)) o.push(`This one is more ${hueWord(a.g.hue)} and ${B} is more ${hueWord(b.g.hue)}, if the light is good`); return o;
 }
 
 // ---- one field note each: [key, how particular it is, when it is true, what was seen]
@@ -141,9 +141,10 @@ const GUESS = [
   ['wings', v => v.wings, 'Sails. It must have had a crew.', () => 'Those were wings. It got about very well.'], ['heads', v => v.heads > 1, 'A second skull. Its lunch.', v => `It had ${num(v.heads)} heads. Neither of them was lunch.`.replace('Neither', v.heads > 2 ? 'None' : 'Neither')],
   ['shell', v => v.shell, 'A bath. It died in it.', () => 'That was a shell. It lived in it.'], ['horn', v => v.horn, 'A spike. Fits the nose best.', () => 'There were two of them, and they went on the top.'], ['arms', v => v.arms > 0, 'Spare feet, for wet days', v => `Those were hands. It had ${num(v.arms * 2)}, and was always fiddling with something.`],
   ['eyes', v => v.eyes > 2, 'Holes. Probably woodworm.', v => `It had ${num(v.eyes)} eyes, and there was no woodworm.`], ['legs', v => v.legs > 2, 'I had legs left over', v => `It had ${num(v.legs * 2)} legs, and used them all.`], ['eyes', v => !v.eyes, 'No holes for eyes. I drilled two.', () => 'It had no eyes. It had managed.'],
-  ['tail', (v, g) => v.tail && g.tail > .55, 'The neck. Head not yet found.', () => 'That was the tail. The head was at the other end, where it is.'], ['legs', (v, g) => !express(g).legs, 'Legs missing. Still digging.', () => 'There never were any legs.'], ['spine', () => true, 'Back, possibly front', () => 'It was quite a plain animal, and good at it.'],
+  ['neck', v => v.neck, 'A spare tail, for the front', () => 'That was the neck. It could see over hedges.'], ['fins', v => v.fins, ['A comb. It kept it on its back.', 'Railings, to stop things sliding off'], () => 'That was a fin. It told it which way was up.'],
+  ['tail', (v, g) => v.tail && g.tail > .55, 'The neck. Head not yet found.', () => 'That was the tail. The head was at the other end, where it is.'], ['legs', (v, g) => !express(g).legs, ['Legs missing. Still digging.', 'Legs not found. Have asked the neighbours.', 'I have left room for the legs', 'The legs must have walked off'], (v, i) => ['There never were any legs.', 'It had no legs, and had not thought of them.', 'It got by without legs.', 'No legs. That was rather the point of it.'][i % 4]], ['spine', () => true, ['Back, possibly front', 'Ribs, or a basket', 'One bone short here', 'This took eleven weeks'], () => 'It was quite a plain animal, and good at it.'],
 ];
-export function guesses(s) { const v = shown(s.g), o = []; for (const x of GUESS) if (x[1](v, s.g) && !o.some(y => y[0] === x[0]) && o.length < 3) o.push([x[0], x[2], x[3](v)]); return o; }
+export function guesses(s) { const v = shown(s.g), o = []; for (const x of GUESS) if (x[1](v, s.g) && !o.some(y => y[0] === x[0]) && o.length < 3) o.push([x[0], Array.isArray(x[2]) ? x[2][s.id % x[2].length] : x[2], x[3](v, s.id)]); return o; }
 function fossils(sim) { // half a dozen, as unlike one another as possible, and big enough to dig up
   const { w } = sim, met = w.guide?.met || {}, kinds = {}; for (const s of w.species) { if (s.pop || s.sapient || met[s.id] || s.g.size < .12 || s.died === undefined) continue; const v = shown(s.g), k = v.wings ? 'fly' : v.heads > 1 ? 'heads' : v.swim ? 'swim' : v.arms ? 'arms' : v.legs > 2 ? 'many' : v.legs ? 'legs' : 'slide', n = guesses(s).length * 4 + Math.sqrt(s.peak); if (!kinds[k] || n > kinds[k][1]) kinds[k] = [s, n]; } return Object.values(kinds).map(x => x[0]).sort((a, b) => a.born - b.born).slice(0, 6);
 }
@@ -169,7 +170,7 @@ const REMAINS = [
   y => `It lasted for ${y} million years. I have had it on the table since the spring, and there are five bones over.`,
   y => `It was here for ${y} million years. My landlady would like to know how much longer it is going to be in the bath.`,
   y => `I put this together in an afternoon. It had ${y} million years, and might have left a drawing.`,
-  y => `They dug these up for ${y} million years’ worth of cliff, and used most of them to hold gates open.`,
+  y => `There are ${y} million years of these in the cliff. Most of the good ones are holding gates open.`,
   y => `It lasted ${y} million years, and the dog had it for ten minutes. Some of the drawing is guesswork.`,
   y => `I showed this to an expert. The expert asked which way up it was. After ${y} million years I do not think that it matters.`,
 ];
