@@ -42,3 +42,9 @@ Every check has been made in Chrome. Safari has not been tried. `tools/phone.mjs
 
 ## Screenshots
 `node tools/shots.mjs tools/readme-shots.json` retakes the README pictures. The same tool takes any list of views.
+
+## Left by the swarm, 26 Dec 2026
+Merged: `swarm/editor`, `swarm/guide`, `swarm/cell`. Finished but not merged: `swarm/voyage` (expeditions with a logbook) and `swarm/town` (houses with the front off). Stopped half way, unreviewed: `swarm/music`, `swarm/bugs`, `swarm/newcomer`; each has commits and some loose files in `.swarm/<name>`. `.swarm/merge.sh <name>` starts a merge and `.swarm/css.mjs <name>` settles style.css.
+- New narrator lines go at the end of a pool in `src/story/more.js`, because saves count lines by place. `node tools/read.mjs` shows what repeats.
+- `src/story/guide.js` works out the field guide's facts, `src/ui/guide.js` draws it. `shown(g)` must list what `drawCreature` really draws.
+- `src/god/cell.js` is the cell stage without a screen; `Soup` has its own dice and never touches the sim. `NEED` sets how long it lasts.

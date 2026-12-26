@@ -111,6 +111,10 @@ Anybody who did two things worth writing down can be read to you as a picture bo
 
 ![Read to you, for once](docs/book.jpg)
 
+When life starts you can be it: a minute as the first small thing in a drop of soup, eating what is smaller and avoiding what is not. Thousands of years later some town still has a habit because of it.
+
+There is a field guide to the animals, written by somebody who lives there. Tap a creature to put it in the book. The empty pages say where to look for the rest.
+
 You can learn to talk. Lean in on a town and tap people, and now and then one of them teaches you a word by pointing at things. Then you can say it, or two of them together, in their language, from the sky. They have been listening to you mumble for two thousand years.
 
 ![The sky says a word](docs/words.jpg)
