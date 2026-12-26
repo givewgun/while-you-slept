@@ -19,7 +19,7 @@ for (let n = from; n < to; n++) {
         const a = alive(w); if (a.length > 1 && letters.letters) try { const x = r.sample(a, 2); for (const l of letters.letters(s, x[0].id, x[1].id) || []) add('letter', typeof l === 'string' ? l : (l.t || l.text || (l.body || []).join?.(' ')), n, w.year); } catch { /* not every pair writes */ } } }
     for (const e of s.fresh) if (e.id >= last) add('event ' + e.type, e.text, n, e.y ?? 0); last = w.evN; }
   for (const x of w.works) { const b = open(s, x).body; for (const l of b.flat()) add('book', l, n, x.y); }
-  for (const k in w.said) { const o = pools[k] || (pools[k] = { len: LINES[k.slice(1)]?.length || w.said[k].length, n: 0, max: 0 }), sum = w.said[k].reduce((a, b) => a + (b || 0), 0); o.n += sum; o.max = Math.max(o.max, ...w.said[k].map(x => x || 0)); }
+  for (const k in w.said) { const o = pools[k] || (pools[k] = { len: LINES[k.slice(1)]?.length || w.said[k].length, n: 0, max: 0 }), sum = w.said[k].reduce((a, b) => a + (b || 0), 0); o.n += sum; o.max = Math.max(o.max, ...Array.from(w.said[k], x => x || 0)); }
   console.log(`read${n} ${w.snack}: year ${w.year}, ${w.evN} events, ${w.people.length} people`);
 }
 // a sentence with its names and numbers taken out is a shape

@@ -63,7 +63,7 @@ export class Sim {
   tell(k, o) { const t = this.say('~' + k, LINES[k]); return o ? t.replace(/\$([a-zA-Z])/g, (_, c) => o[c]) : t; }
   ev(id) { return this.evIx.get(id); }
   log({ type, text, w: weight = 1, p = -1, c = null, a = [], k }) {
-    text = text.replace(/\b([Aa]) (?=(?:\{\w+\|)?(?!uni|use|usu|eu|one\b|once)[aeiou])/gi, '$1n ').replace(/\bone years\b/g, 'one year').replace(/\bno years\b/g, 'less than a year').replace(/([.?!][”’]? )(\{\w+\|)the /g, '$1$2The '); // names and numbers are not known when the sentences are written
+    text = text.replace(/\b([Aa]) (?=(?:\{\w+\|)?(?!uni|use|usu|eu|one\b|once)[aeiou])/gi, '$1n ').replace(/\b(one) years\b/gi, '$1 year').replace(/\bno years\b/g, 'less than a year').replace(/\bNo years\b/g, 'Less than a year').replace(/([.?!][”’]? )(\{\w+\|)the /g, '$1$2The '); // names and numbers are not known when the sentences are written
     const { w } = this, id = w.evN++; if (c !== null && c !== undefined && !this.evIx.has(c)) c = null;
     text = capText(text); const e = { id, type, text, w: weight, p, c: c ?? null, a, t: w.t }; if (k) e.k = k; if (w.epoch === 'years') e.y = w.year; else e.d = w.deep;
     w.events.push(e); this.evIx.set(id, e); this.fresh.push(e); if (this.fresh.length > 400) this.fresh.splice(0, 200); if (weight >= 3) w.z += weight * weight * (1 + w.age * .6); return id;

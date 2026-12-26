@@ -4,7 +4,7 @@ import { personName, compound, word } from './lang.js';
 import { P, F, V, S, C, N, the, The, declare, peace, learn, title, whenOf, secede, neighbours, settle } from './civ.js';
 import { TID, TECH, nextTech } from './tech.js';
 import { foundFaith, schism, convert } from './faith.js';
-import { more, nth, COURTLY, GADGETS } from '../story/more.js';
+import { more, nth, dies, COURTLY, GADGETS } from '../story/more.js';
 import { nightmareSlain } from '../story/monsters.js';
 
 const TRAITS = ['brave', 'cruel', 'curious', 'devout', 'vain', 'patient', 'greedy', 'gentle', 'suspicious', 'melancholy', 'lazy', 'stubborn', 'sleepless', 'witty', 'lonely', 'punctual', 'tall', 'forgetful', 'loud', 'lucky'];
@@ -23,7 +23,7 @@ export function newPerson(sim, { role, pol, prov, par = null, quiet }) {
 }
 export function killPerson(sim, p, how, cause, weight = 0, line) {
   const { w } = sim; if (p.died) return; p.died = w.year; p.how = how; const age = w.year - p.born;
-  if (weight || line) p.deathEv = sim.log({ type: 'death', w: weight || 1, p: p.prov, c: cause, a: ['P' + p.id], text: line || `${P(p)} dies ${how}, aged ${num(age)}.` }); return p.deathEv;
+  if (weight || line) p.deathEv = sim.log({ type: 'death', w: weight || 1, p: p.prov, c: cause, a: ['P' + p.id], text: line || dies(how, w.evN, { p: P(p), y: num(age) }) || `${P(p)} dies ${how}, aged ${num(age)}.` }); return p.deathEv;
 }
 
 export function yearPeople(sim) {
@@ -81,7 +81,7 @@ const ACT = {
   },
   explorer(sim, p, pol) {
     const { w, geo, rng } = sim, from = pol.provs.filter(q => geo.provs[q].coast); const empty = geo.provs.filter(x => x.land && w.pv[x.id].own < 0 && w.pv[x.id].scorch <= 0 && x.temp + w.heat > .15);
-    if (from.length && pol.fx.sail && empty.length && rng.chance(.5)) { const t = pol.fx.ocean ? rng.pick(empty) : empty.find(x => from.some(q => geo.provs[q].over.includes(x.id))); if (t) { if (rng.chance(.22)) { return void killPerson(sim, p, 'at sea', null, 2, `${P(p)} sails for the edge of the map from ${V(sim, from[0])} and is not seen again. ${rng.pick(['The parrot comes back.', 'Every year someone lights a lamp.', 'The map is updated to include the disappearance.'])}`); } const src = rng.pick(from), id = sim.log({ type: 'explore', w: 2, p: t.id, a: ['P' + p.id, 'N' + pol.id], text: `${P(p)} sails until the food is mostly opinions, and finds ${V(sim, t.id)}. ${rng.pick(['There is a beach. There is a long silence. Someone plants a flag in a crab.', 'The locals are birds and give nothing away.', 'It smells of rain and of not having been owned.'])}` }); p.deeds.push(id); p.fame += 2; p.prov = t.id; settle(sim, pol, src, t.id, id); return; } }
+    if (from.length && pol.fx.sail && empty.length && rng.chance(.5)) { const t = pol.fx.ocean ? rng.pick(empty) : empty.find(x => from.some(q => geo.provs[q].over.includes(x.id))); if (t) { if (rng.chance(.22)) { return void killPerson(sim, p, 'at sea', null, 2, `${P(p)} sails for the edge of the map from ${V(sim, from[0])} and is not seen again. ${rng.pick(['The parrot comes back.', 'Every year someone lights a lamp.', 'The map is updated to include the disappearance.'])}`); } const src = rng.pick(from), id = sim.log({ type: 'explore', w: 2, p: t.id, a: ['P' + p.id, 'N' + pol.id], text: `${nth('sails', w.evN, { p: P(p), v: V(sim, t.id) })} ${rng.pick(['There is a beach. There is a long silence. Someone plants a flag in a crab.', 'The locals are birds and give nothing away.', 'It smells of rain and of not having been owned.'])}` }); p.deeds.push(id); p.fame += 2; p.prov = t.id; settle(sim, pol, src, t.id, id); return; } }
     const ns = neighbours(sim, pol); if (ns.length && rng.chance(.4)) { const o = w.polities[rng.pick(ns)], cu = w.cultures[o.cul]; const id = sim.log({ type: 'travel', w: 1, p: o.cap, a: ['P' + p.id, 'N' + o.id], text: nth('travelled', w.evN, { p: P(p), n: the(o), x: rng.pick(cu.customs) }) }); p.deeds.push(id); p.fame++; pol.rel[o.id] = o.rel[pol.id] = clamp((pol.rel[o.id] ?? 0) + .2, -1, 1); }
   },
   heretic(sim, p, pol) {
