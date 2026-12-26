@@ -1,5 +1,5 @@
 // The dream itself: one object of state (w), one step function, no knowledge of any screen.
-import { yearTrial } from './god/trial.js'; import { yearMine } from './god/mine.js'; import { yearKin } from './story/kin.js'; import { yearSigns } from './story/signs.js'; import { yearCall } from './story/call.js'; import { yearGuest } from './story/guest.js'; import { yearMatch } from './god/match.js';
+import { yearCell } from './god/cell.js'; import { yearTrial } from './god/trial.js'; import { yearMine } from './god/mine.js'; import { yearKin } from './story/kin.js'; import { yearSigns } from './story/signs.js'; import { yearCall } from './story/call.js'; import { yearGuest } from './story/guest.js'; import { yearMatch } from './god/match.js';
 import { LINES } from './story/lines.js';
 import { RNG, fork, clamp, cap, num, people as fmtPop, list , pl } from './core/rng.js';
 import { makeGeo } from './world/geo.js';
@@ -138,7 +138,7 @@ export class Sim {
     if (w.year % 10 === 0) { ecoTick(this, 1); if (rng.chance(.05)) evolve(this); }
     if (w.year % 5 === 0 && w.sapients.length < 3 && w.year - w.lastWord > 350) this.checkMinds(.004);
     civ.yearLand(this); for (const p of w.polities) if (!p.died) civ.yearPolity(this, p);
-    if (w.year % 5 === 0 || w.wars.length) civ.yearWars(this); yearPeople(this); yearFaith(this); yearMonsters(this); this.nature(); yearOdd(this); yearCat(this); yearTrial(this); yearMatch(this); yearMine(this); yearKin(this); yearSigns(this); yearCall(this); yearGuest(this); if (w.year % (w.filmStep || 20) === 0) shoot(this); civ.yearTongues(this); civ.yearFragile(this); yearPrayers(this); yearSpace(this);
+    if (w.year % 5 === 0 || w.wars.length) civ.yearWars(this); yearPeople(this); yearFaith(this); yearMonsters(this); this.nature(); yearOdd(this); yearCat(this); yearTrial(this); yearMatch(this); yearMine(this); yearKin(this); yearSigns(this); yearCall(this); yearGuest(this); yearCell(this); if (w.year % (w.filmStep || 20) === 0) shoot(this); civ.yearTongues(this); civ.yearFragile(this); yearPrayers(this); yearSpace(this);
     if (!civ.alive(w).length) this.again(); this.census();
     if (w.year % 25 === 0) { if (w.pop < w.pop50 * .55 && w.pop50 > 30) { this.log({ type: 'dark', w: 4, c: w.events.filter(e => e.w >= 3).at(-1)?.id ?? null, text: `A dark age. There were ${fmtPop(w.pop50)} people and now there are ${fmtPop(w.pop)}. ${this.tell('dark')}` }); w.pop50 = w.pop; } else w.pop50 = Math.max(w.pop, (w.pop50 || 0) * .85); this.prune(); }
     w.lucid = clamp(w.lucid - .018 + (civ.alive(w).some(p => p.tech.includes(TID.oneiro)) ? .055 : 0), 0, 100); // slow leak: people get used to things
