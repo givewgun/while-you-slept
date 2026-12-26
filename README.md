@@ -111,6 +111,10 @@ Anybody who did two things worth writing down can be read to you as a picture bo
 
 ![Read to you, for once](docs/book.jpg)
 
+You can send anybody in your world into somebody else’s. Press **Send them into somebody else’s dream** on their page and give a friend the link. They walk up out of the sea in your friend’s world, ask the way to a town that is not there, and stay for a few decades. Your friend can send them on, with one more stamp in the passport. There is no server in this: the whole person is in the link.
+
+![Somebody is at the door](docs/door.jpg)
+
 Every nation has an anthem in its own language, about things that really happened to it, and you can have it sung to you. A nation that broke away keeps the old tune and spoils it slightly.
 
 Every faith also has a picture of you, made in its own image and doing whatever you did to it: on a cave wall, over an altar or on a poster, depending on the century.
