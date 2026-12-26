@@ -2,6 +2,7 @@
 import { clamp, cap, num } from '../core/rng.js';
 import { word, compound } from './lang.js';
 import { P, F, V, S, N, the, The } from './civ.js';
+import { nth } from '../story/more.js';
 
 // your act -> what they conclude. [kind, tenet, taboo]
 const READ = {
@@ -38,12 +39,12 @@ export function foundFaith(sim, p, pol, act) {
 }
 
 export function schism(sim, p, pol, f) {
-  const { w, rng } = sim; const over = rng.pick([`whether the Sleeper lies on Its left side or Its right`, `the correct number of pillows`, `whether “${f.tenets[0].t}” was a promise or a warning`, `whether ${f.taboo[0]} is forbidden or merely embarrassing`, 'whether dreams of falling count as pilgrimage', 'who should have been holding the candle']);
+  const { w, rng } = sim; const over = rng.pick([`whether the Sleeper lies on Its left side or Its right`, `the correct number of pillows`, `whether “${f.tenets[0].t.replace(/\.$/, '')}” was a promise or a warning`, `whether ${f.taboo[0]} is forbidden or merely embarrassing`, 'whether dreams of falling count as pilgrimage', 'who should have been holding the candle']);
   const act = w.acts.filter(a => !a.used).at(-1), st = rng.pick(Object.keys(STANCE).filter(x => x !== f.st));
   const g = { ...f, id: w.faiths.length, name: `the ${rng.pick(['Left-Side', 'Right-Side', 'Unblanketed', 'Two-Pillow', 'Barefoot', 'Strict', 'Whispering', 'Free', 'Lamp-Lit', 'Old'])} ${f.name.replace(/^the /, '').replace(/^(Left-Side|Right-Side|Unblanketed|Two-Pillow|Barefoot|Strict|Whispering|Free|Lamp-Lit|Old|Reformed|Second|True|Humbler) /, '')}`, par: f.id, by: p.id, born: w.year, st, tenets: [f.tenets[0], { t: rng.pick(STANCE[st]), ev: null }], taboo: [...f.taboo], hue: (f.hue + rng.range(40, 200)) % 360, foll: 0, size: 0, martyrs: [], schisms: 0, seed: rng.int(1, 1e9) };
   if (w.faiths.some(x => x.name === g.name && x.foll > 0)) return; if (act && rng.chance(.5)) { g.tenets.push({ t: readAct(rng, act).t, ev: act.ev }); act.used = 1; }
   w.faiths.push(g); f.schisms++; p.founded = g.id; p.fth = g.id; p.fame += 3;
-  g.ev = sim.log({ type: 'schism', w: 2, p: p.prov, c: f.ev, a: ['P' + p.id, 'F' + g.id, 'F' + f.id], text: `${F(f)} splits over ${over}. ${P(p)} leads ${F(g)} out of the temple. They take half the candles.` }); p.deeds.push(g.ev); convert(sim, p.prov, g, 1); for (const q of w.geoNb(p.prov)) if (w.pv[q].fth === f.id && rng.chance(.4)) convert(sim, q, g, .6); return g.ev;
+  g.ev = sim.log({ type: 'schism', w: 2, p: p.prov, c: f.ev, a: ['P' + p.id, 'F' + g.id, 'F' + f.id], text: `There is a split in ${F(f)} over ${over}. ${P(p)} leads ${F(g)} out of the temple. ${nth('schism', w.evN)}` }); p.deeds.push(g.ev); convert(sim, p.prov, g, 1); for (const q of w.geoNb(p.prov)) if (w.pv[q].fth === f.id && rng.chance(.4)) convert(sim, q, g, .6); return g.ev;
 }
 
 export function convert(sim, q, f, zeal = .5) { const pv = sim.w.pv[q]; if (!(pv.pop > 0)) return false; pv.fth = f.id; pv.zeal = clamp(zeal); return true; }
@@ -52,7 +53,7 @@ export function yearFaith(sim) {
   const { w, geo, rng } = sim; if (!w.faiths.length) return; for (const f of w.faiths) { f.foll = 0; f.size = 0; }
   for (let q = 0; q < geo.landCount; q++) { const pv = w.pv[q]; if (pv.pop <= 0) continue; if (pv.fth >= 0) { const f = w.faiths[pv.fth]; f.foll += pv.pop; f.size++; pv.zeal = clamp(pv.zeal - .002 + (pv.awe > .3 ? .01 : 0));
       if (rng.chance(.03 * (.4 + pv.zeal))) { const m = rng.pick(geo.provs[q].nb.filter(x => x < geo.landCount).concat(rng.chance(.3) ? geo.provs[q].over : [])), o = m === undefined ? null : w.pv[m]; if (o && o.pop > 0 && o.fth !== pv.fth && (o.fth < 0 ? rng.chance(.7) : rng.chance(Math.max(0, .12 + (pv.zeal - o.zeal) * .5)))) convert(sim, m, f, pv.zeal * .85); } } }
-  if (w.year % 10 === 0) for (const pol of w.polities) if (!pol.died) { const c = {}; for (const q of pol.provs) if (w.pv[q].fth >= 0) c[w.pv[q].fth] = (c[w.pv[q].fth] || 0) + w.pv[q].pop; const b = Object.entries(c).sort((x, y) => y[1] - x[1])[0]; if (b && b[1] > pol.pop * .45 && +b[0] !== pol.faith) { const was = pol.faith; pol.faith = +b[0]; if (rng.chance(was < 0 ? .3 : .6) && pol.pop > 6) sim.log({ type: 'state', w: 1, p: pol.cap, c: w.faiths[b[0]].ev, a: ['N' + pol.id, 'F' + b[0]], text: `${The(pol)} adopts ${F(w.faiths[b[0]])}${was >= 0 ? ` and quietly removes ${F(w.faiths[was])} from the coins` : ''}. From now on they ${w.faiths[b[0]].rite}.` }); } }
-  for (const f of w.faiths) if (f.foll <= 0 && !f.dead && w.year - f.born > 3) { f.dead = w.year; if (f.peak > 20) sim.log({ type: 'faithend', w: 2, c: f.ev, p: f.holy, a: ['F' + f.id], text: `The last follower of ${F(f)} forgets to pray, and that is that. ${f.god} is now a word for a kind of cake.` }); } else { f.peak = Math.max(f.peak || 0, f.foll); if (f.foll > 0) f.dead = 0; }
+  if (w.year % 10 === 0) for (const pol of w.polities) if (!pol.died) { const c = {}; for (const q of pol.provs) if (w.pv[q].fth >= 0) c[w.pv[q].fth] = (c[w.pv[q].fth] || 0) + w.pv[q].pop; const b = Object.entries(c).sort((x, y) => y[1] - x[1])[0]; if (b && b[1] > pol.pop * .45 && +b[0] !== pol.faith) { const was = pol.faith; pol.faith = +b[0]; if (rng.chance(was < 0 ? .3 : .6) && pol.pop > 6) sim.log({ type: 'state', w: 1, p: pol.cap, c: w.faiths[b[0]].ev, a: ['N' + pol.id, 'F' + b[0]], text: nth('state', w.evN, { n: the(pol), N: The(pol), f: F(w.faiths[b[0]]), r: w.faiths[b[0]].rite, o: was >= 0 ? nth('oldfaith', pol.id + w.evN, { w: F(w.faiths[was]) }) : '' }) }); } }
+  for (const f of w.faiths) if (f.foll <= 0 && !f.dead && w.year - f.born > 3) { f.dead = w.year; if (f.peak > 20) sim.log({ type: 'faithend', w: 2, c: f.ev, p: f.holy, a: ['F' + f.id], text: nth('forgotten', f.id, { f: F(f), g: f.god }) }); } else { f.peak = Math.max(f.peak || 0, f.foll); if (f.foll > 0) f.dead = 0; }
 }
 export const believers = w => w.faiths.reduce((s, f) => s + f.foll, 0);

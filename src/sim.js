@@ -1,6 +1,7 @@
 // The dream itself: one object of state (w), one step function, no knowledge of any screen.
 import { yearTrial } from './god/trial.js'; import { yearMine } from './god/mine.js'; import { yearKin } from './story/kin.js'; import { yearSigns } from './story/signs.js'; import { yearCall } from './story/call.js'; import { yearGuest } from './story/guest.js'; import { yearMatch } from './god/match.js';
 import { LINES } from './story/lines.js';
+import { more } from './story/more.js';
 import { RNG, fork, clamp, cap, num, people as fmtPop, list , pl } from './core/rng.js';
 import { makeGeo } from './world/geo.js';
 import { shoot } from './story/film.js';
@@ -62,7 +63,7 @@ export class Sim {
   tell(k, o) { const t = this.say('~' + k, LINES[k]); return o ? t.replace(/\$([a-zA-Z])/g, (_, c) => o[c]) : t; }
   ev(id) { return this.evIx.get(id); }
   log({ type, text, w: weight = 1, p = -1, c = null, a = [], k }) {
-    text = text.replace(/\b([Aa]) (?=(?:\{\w+\|)?(?!uni|use|usu|eu|one\b|once)[aeiou])/gi, '$1n '); // names are not known when the sentences are written
+    text = text.replace(/\b([Aa]) (?=(?:\{\w+\|)?(?!uni|use|usu|eu|one\b|once)[aeiou])/gi, '$1n ').replace(/\b(one) years\b/gi, '$1 year').replace(/\bno years\b/g, 'less than a year').replace(/\bNo years\b/g, 'Less than a year').replace(/([.?!][”’]? )(\{\w+\|)the /g, '$1$2The '); // names and numbers are not known when the sentences are written
     const { w } = this, id = w.evN++; if (c !== null && c !== undefined && !this.evIx.has(c)) c = null;
     text = capText(text); const e = { id, type, text, w: weight, p, c: c ?? null, a, t: w.t }; if (k) e.k = k; if (w.epoch === 'years') e.y = w.year; else e.d = w.deep;
     w.events.push(e); this.evIx.set(id, e); this.fresh.push(e); if (this.fresh.length > 400) this.fresh.splice(0, 200); if (weight >= 3) w.z += weight * weight * (1 + w.age * .6); return id;
@@ -74,7 +75,7 @@ export class Sim {
   awaken(sp, c) { return civ.awaken(this, sp, c); }
   anyCity() { const { w, rng } = this, p = rng.weighted(this.geo.provs, p => p.land ? w.pv[p.id].pop : 0); return p ? p.id : 0; }
   anyCityQuiet() { const { w } = this; let k = Math.random() * w.pop; for (let q = 0; q < w.pv.length; q++) { k -= w.pv[q].pop || 0; if (k <= 0) return q; } return 0; } // for the screen only: never touches the dream's dice
-  beast1(pol) { return civ.beastName(this, pol).replace(/^\{S\d+\|(.*)s\}$/, '$1').toLowerCase().replace(/^animals$/, 'animal'); }
+  beast1(pol) { const m = /^\{S(\d+)\|/.exec(civ.beastName(this, pol)); return m ? this.w.species[m[1]].name.toLowerCase() : 'animal'; }
   ruinCity(q, how, cause) { const { w } = this, pv = w.pv[q]; if (!pv.city) return; pv.ruin.push({ n: pv.city.name, g: pv.city.gloss, y: w.year, how, won: pv.city.won.map(x => x.n) }); if (pv.city.won.length || w.year - pv.city.born > 150) this.log({ type: 'ruin', w: 2, p: q, c: cause, text: `{V${q}|${pv.city.name}} is empty. ${this.tell('ruin')}` }); pv.city = null; w.dirty = 1; }
   sack(q, pol, cause) { const { w, rng } = this, pv = w.pv[q]; if (!pv.city) return; const won = pv.city.won.pop(); pv.pop *= .7; this.log({ type: 'sack', w: 2, p: q, c: cause, a: ['N' + pol.id], text: won ? `The soldiers of ${the(pol)} pull down the ${won.n}. It takes longer than building it did, and nobody sings.` : `${V(this, q)} burns for six days. ${this.tell('burn')}` }); }
   bury(k) { const { w, geo, rng } = this, q = rng.weighted(geo.provs, p => p.land ? p.moist + .1 : 0).id; w.pv[q].ruin.push({ n: k.name, g: k.gloss, old: 1, note: k.note, y: 0 }); w.relic = q; }
@@ -92,7 +93,7 @@ export class Sim {
     if (e.arms) go('hands', `The ${nm} has hands. It picks up a stone, puts it down, and picks it up again. You can feel this one mattering.`);
     if (s.g.size > .8) go('huge', `The ${nm} is now the largest thing that has ever lived, and moves like somebody carrying a piano.`);
     if (s.g.brain > .4) go('thought', `The ${nm} has begun to look at the horizon as if it owed it money.`);
-    if (!t && s.par < 0) return; if (!t) { wt = 1; const par = w.species[s.par]; t = rng.pick([`Some {S${par.id}|${pl(par.name)}} in ${V(this, prov)} stop looking like the others. Call them ${nm}s.`, `The ${nm} parts ways with the {S${par.id}|${par.name}}, on good terms.`, `A new thing in ${V(this, prov)}: the ${nm}.`]); }
+    if (!t && s.par < 0) return; if (!t) { wt = 1; const par = w.species[s.par]; t = rng.pick([`Some {S${par.id}|${pl(par.name)}} in ${V(this, prov)} stop looking like the others. Call them {S${s.id}|${pl(s.name)}}.`, `The ${nm} parts ways with the {S${par.id}|${par.name}}, on good terms.`, `A new thing in ${V(this, prov)}: the ${nm}.`, ...more('species', { n: nm, m: `{S${s.id}|${pl(s.name)}}`, q: `{S${par.id}|${par.name}}`, o: `{S${par.id}|${pl(par.name)}}`, v: V(this, prov) })]); }
     s.ev = this.log({ type: 'species', w: wt, p: prov, c: cause ?? (w.deep - w.lastDoomT < 40 ? w.lastDoom : null), a: [id], text: t });
   }
   use(k, prov, opt) { return use(this, k, prov, opt); }
@@ -154,7 +155,7 @@ export class Sim {
     if (rng.chance(.006)) { const v = geo.provs.filter(p => p.volc >= 0 && p.land); if (v.length) this.use('twitch', rng.pick(v).id, { free: 1 }); }
     if (rng.chance(.0022 * Math.min(3, .5 + w.pop / 400)) && w.pop > 30) this.plague();
     if (rng.chance(.006)) { const k = rng.pick(['snore', 'snore', 'drool', 'crumb', 'mumble', 'night', 'cold', 'warm']); const q = rng.chance(.6) ? this.anyCity() : landq(); if (w.monsters.length < 3 || k !== 'night') this.use(k, q, { free: 1 }); }
-    if (rng.chance(.004)) { const q = this.anyCity(); const id = this.log({ type: 'sky', w: 1, p: q, text: this.say('s101', [`An eclipse over ${V(this, q)}. You had put your arm across your face.`, `A comet. In ${V(this, q)} it is thought to be an omen, though of what is put to a vote.`, `The stars over ${V(this, q)} twinkle in an order that nearly spells something.`]) }); w.lastOdd = id; }
+    if (rng.chance(.004)) { const q = this.anyCity(); const id = this.log({ type: 'sky', w: 1, p: q, text: this.say('s101', [`An eclipse over ${V(this, q)}. You had put your arm across your face.`, `A comet. In ${V(this, q)} it is thought to be an omen, though of what is put to a vote.`, `The stars over ${V(this, q)} twinkle in an order that nearly spells something.`, ...more('sky', { v: V(this, q) })]) }); w.lastOdd = id; }
   }
   plague() {
     const { w, geo, rng } = this, q0 = this.anyCity(); let front = [q0], z = new Set(front), dead = 0; const n = rng.int(5, 26), bad = rng.range(.12, .42), med = [235, 900];

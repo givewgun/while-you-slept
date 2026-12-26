@@ -4,6 +4,7 @@ import { personName, compound, word } from './lang.js';
 import { P, F, V, S, C, N, the, The, declare, peace, learn, title, whenOf, secede, neighbours, settle } from './civ.js';
 import { TID, TECH, nextTech } from './tech.js';
 import { foundFaith, schism, convert } from './faith.js';
+import { more, nth, dies, COURTLY, GADGETS } from '../story/more.js';
 import { nightmareSlain } from '../story/monsters.js';
 
 const TRAITS = ['brave', 'cruel', 'curious', 'devout', 'vain', 'patient', 'greedy', 'gentle', 'suspicious', 'melancholy', 'lazy', 'stubborn', 'sleepless', 'witty', 'lonely', 'punctual', 'tall', 'forgetful', 'loud', 'lucky'];
@@ -22,14 +23,14 @@ export function newPerson(sim, { role, pol, prov, par = null, quiet }) {
 }
 export function killPerson(sim, p, how, cause, weight = 0, line) {
   const { w } = sim; if (p.died) return; p.died = w.year; p.how = how; const age = w.year - p.born;
-  if (weight || line) p.deathEv = sim.log({ type: 'death', w: weight || 1, p: p.prov, c: cause, a: ['P' + p.id], text: line || `${P(p)} dies ${how}, aged ${num(age)}.` }); return p.deathEv;
+  if (weight || line) p.deathEv = sim.log({ type: 'death', w: weight || 1, p: p.prov, c: cause, a: ['P' + p.id], text: line || dies(how, w.evN, { p: P(p), y: num(age) }) || `${P(p)} dies ${how}, aged ${num(age)}.` }); return p.deathEv;
 }
 
 export function yearPeople(sim) {
   const { w, rng } = sim, live = w.people.filter(p => !p.died); w.livePeople = live.length;
   for (const p of live) { if (p.guest) continue; // they keep their own hours
     const age = w.year - p.born, pol = w.polities[p.pol];
-    if (age > p.life && rng.chance(.12)) { const big = p.fame >= 4 || (p.role === 'ruler' && pol.pop > 40 && rng.chance(.3)); killPerson(sim, p, 'in bed', p.deeds.at(-1) ?? null, big ? 2 : 0, big ? `${P(p)}, ${ROLE[p.role]}, dies in bed at ${num(age)}. ${sim.tell('last')}`.trim() : null); continue; }
+    if (age > p.life && rng.chance(.12)) { const big = p.fame >= 4 || (p.role === 'ruler' && pol.pop > 40 && rng.chance(.3)); killPerson(sim, p, 'in bed', p.deeds.at(-1) ?? null, big ? 2 : 0, big ? `${nth('diedbed', w.evN, { p: P(p), r: ROLE[p.role], a: an(ROLE[p.role]), y: num(age) })} ${sim.tell('last')}` : null); continue; }
     if (p.role === 'ruler' || p.role === 'exile') { if (p.role === 'ruler' && rng.chance(.012) && live.length < 60) newPerson(sim, { role: rng.pick(['general', 'poet', 'explorer', 'lover', 'heretic']), pol, prov: pol.cap, par: p }); if (rng.chance(.012)) court(sim, p, pol); continue; }
     if (pol.died) { if (rng.chance(.3)) { const o = w.pv[p.prov].own; if (o >= 0) p.pol = o; else p.life -= 5; } continue; }
     if (age > 18 && rng.chance(.05)) (ACT[p.role] || ACT.fool)(sim, p, pol);
@@ -49,6 +50,7 @@ function court(sim, p, pol) {
   if (t.includes('melancholy')) o.push(`${P(p)} moves the capital’s festivals to November.`);
   if (t.includes('suspicious')) o.push(`${P(p)} appoints a taster for the food, then a taster for the taster. By winter the court is mostly tasters.`);
   if (t.includes('punctual')) o.push(`${P(p)} has a bell installed in ${V(sim, pol.cap)} that rings when it is time to be sorry.`);
+  for (const k in COURTLY) if (t.includes(k)) o.push(...more(COURTLY[k], { p: P(p), n: the(pol), v: V(sim, pol.cap) }));
   if (!o.length) return; const id = sim.log({ type: 'court', w: 1, p: pol.cap, a: ['P' + p.id, 'N' + pol.id], text: rng.pick(o) }); p.deeds.push(id); p.fame++; if (t.includes('cruel') || t.includes('greedy')) pol.stab -= .06; else pol.stab += .03;
 }
 
@@ -59,7 +61,7 @@ const ACT = {
     const act = w.acts.filter(a => a.p === p.prov || w.geoNb(p.prov).includes(a.p) || pol.provs.includes(a.p)).at(-1);
     if (!p.founded && act && (!f || !act.used || rng.chance(.15)) && w.faiths.filter(x => x.foll > 0).length < 12) return foundFaith(sim, p, pol, act);
     if (f && !p.founded && f.size > 5 && rng.chance(.16) && w.faiths.filter(x => x.foll > 0).length < 12) return schism(sim, p, pol, f);
-    if (f) { const near = w.geoNb(p.prov).filter(q => w.pv[q].pop > 0 && w.pv[q].fth !== f.id); if (near.length) { const q = rng.pick(near), o = w.pv[q].own; p.prov = q; if (rng.chance(.55)) { convert(sim, q, f, .8); if (rng.chance(.25)) { const id = sim.log({ type: 'preach', w: 1, p: q, c: f.ev, a: ['P' + p.id, 'F' + f.id], text: sim.say('p210', [`${P(p)} walks into ${V(sim, q)} and preaches ${F(f)} until the inn runs out of chairs.`, `${V(sim, q)} hears ${P(p)} out, mostly for the soup, and wakes up belonging to ${F(f)}.`]) }); p.deeds.push(id); p.fame++; } }
+    if (f) { const near = w.geoNb(p.prov).filter(q => w.pv[q].pop > 0 && w.pv[q].fth !== f.id); if (near.length) { const q = rng.pick(near), o = w.pv[q].own; p.prov = q; if (rng.chance(.55)) { convert(sim, q, f, .8); if (rng.chance(.25)) { const id = sim.log({ type: 'preach', w: 1, p: q, c: f.ev, a: ['P' + p.id, 'F' + f.id], text: sim.say('p210', [`${P(p)} walks into ${V(sim, q)} and preaches ${F(f)} until the inn runs out of chairs.`, `${V(sim, q)} hears ${P(p)} out, mostly for the soup, and wakes up belonging to ${F(f)}.`, ...more('preach', { p: P(p), v: V(sim, q), f: F(f) })]) }); p.deeds.push(id); p.fame++; } }
       else if (o >= 0 && w.polities[o].faith !== f.id && rng.chance(.35)) { const id = killPerson(sim, p, 'for it', f.ev, 2, sim.tell('martyr', { p: P(p), f: F(f), v: V(sim, q) })); f.martyrs.push(p.id); w.pv[q].zeal = 0; convert(sim, q, f, .5); w.events.at(-1).type = 'martyr'; p.deeds.push(id); p.fame += 3; } } }
   },
   general(sim, p, pol) {
@@ -68,25 +70,25 @@ const ACT = {
   },
   inventor(sim, p, pol) {
     const { w, rng } = sim; const o = nextTech(pol.tech, true); if (rng.chance(.3) && o.length) { const i = o.sort((a, b) => TECH[a].c - TECH[b].c)[0]; if (pol.lore > TECH[i].c * .3) { pol.lore = 0; return void learn(sim, pol, i, p.deeds.at(-1) ?? null, null, p); } }
-    if (p.fame < 5 && rng.chance(.4)) { const id = sim.log({ type: 'gadget', w: 1, p: p.prov, a: ['P' + p.id], text: `${P(p)} of ${V(sim, p.prov)} ${rng.pick(['builds a machine for buttering the other side.', 'proves that the world is round, then spends a year being unable to stand on it comfortably.', 'invents a bell that rings before it is struck. It is confiscated.', 'measures the distance to the horizon and is told it has moved.', 'constructs a mechanical ' + (sim.beast1(pol)) + ' that eats, sleeps and resents.', 'trains a small wind to turn pages.', 'finds a way to store Sunday.', 'patents the corner.', 'weighs a shadow. It is heavier at night.', 'builds a boat for travelling along the ground, slowly, with a door.', 'invents a chair for people who are about to leave.'])}` }); p.deeds.push(id); p.fame++; if (rng.chance(.25)) killPerson(sim, p, 'of a successful experiment', id, 1); }
+    if (p.fame < 5 && rng.chance(.4)) { const id = sim.log({ type: 'gadget', w: 1, p: p.prov, a: ['P' + p.id], text: `${P(p)} of ${V(sim, p.prov)} ${rng.pick(['builds a machine for buttering the other side.', 'proves that the world is round, then spends a year being unable to stand on it comfortably.', 'invents a bell that rings before it is struck. It is confiscated.', 'measures the distance to the horizon and is told it has moved.', 'constructs a mechanical ' + (sim.beast1(pol)) + ' that eats, sleeps and resents.', 'trains a small wind to turn pages.', 'finds a way to store Sunday.', 'patents the corner.', 'weighs a shadow. It is heavier at night.', 'builds a boat for travelling along the ground, slowly, with a door.', 'invents a chair for people who are about to leave.', ...more(GADGETS, { b: sim.beast1(pol) })])}` }); p.deeds.push(id); p.fame++; if (rng.chance(.25)) killPerson(sim, p, 'of a successful experiment', id, 1); }
   },
   poet(sim, p, pol) {
     const { w, rng } = sim, cul = w.cultures[pol.cul]; const past = w.events.filter(e => e.w >= 2 && !e.sung && (pol.provs.includes(e.p) || e.a?.includes('N' + pol.id))).slice(-24), e = rng.weighted(past, x => x.w * x.w); if (!e || p.works > 2) return; p.works = (p.works || 0) + 1; e.sung = 1;
     const who = e.a?.find(x => x[0] === 'P'), wp = who && w.people[+who.slice(1)], subj = wp && rng.chance(.6) ? wp.name : ({ crumb: 'the Crumb', famine: 'an Empty Jar', battle: 'a Small War', war: 'a Large War', plague: 'the Coughing Year', erupt: 'the Hot Hill', love: 'Two Fools', faith: 'the First Sermon', monster: 'the Thing at the Edge of the Field', capfall: 'a Gate Left Open', secede: 'a New Flag', wonder: 'a Tall Thing', fall: 'a Late Empire', golden: 'Better Bread', city: 'a Wall', drool: 'the Great Damp', snore: 'the Long Wind', martyr: 'the Wrong Person', tech: 'a Clever Idea', dry: 'Rain, Absent' }[e.type] || rng.pick(['a Closed Eye', 'Nothing in Particular', 'My Mother’s Hat', 'the Year ' + (e.y ?? 'Before Years')]));
     const [pre, kind] = rng.pick(WORK), id0 = w.works.length, ttl = `${pre} ${subj}`; const wk = { id: id0, title: ttl, kind, by: p.id, about: e.id, y: w.year, pol: pol.id, lang: cul.lang, seed: rng.int(1, 1e9) }; w.works.push(wk);
     wk.ev = sim.log({ type: 'epic', w: p.fame > 5 || e.w >= 4 || w.works.length < 6 ? 2 : 1, p: p.prov, c: e.id, a: ['P' + p.id, 'W' + id0], text: sim.tell('epic', { p: P(p), w: `{W${id0}|${ttl}}`, a: an(kind), y: whenOf(sim, e), v: V(sim, p.prov), r: sim.tell('reception', { v: V(sim, p.prov) }) }) }); p.deeds.push(wk.ev); p.fame += 2;
-    if (rng.chance(.12)) { const L = w.people[pol.lead]; const b = sim.log({ type: 'ban', w: 1, p: pol.cap, c: wk.ev, a: ['P' + L.id, 'W' + id0], text: `${P(L)} bans {W${id0}|${ttl}}. Demand triples.` }); pol.stab -= .05; pol.lastBad = b; }
+    if (rng.chance(.12)) { const L = w.people[pol.lead]; const b = sim.log({ type: 'ban', w: 1, p: pol.cap, c: wk.ev, a: ['P' + L.id, 'W' + id0], text: nth('banned', w.evN, { p: P(L), w: `{W${id0}|${ttl}}` }) }); pol.stab -= .05; pol.lastBad = b; }
   },
   explorer(sim, p, pol) {
     const { w, geo, rng } = sim, from = pol.provs.filter(q => geo.provs[q].coast); const empty = geo.provs.filter(x => x.land && w.pv[x.id].own < 0 && w.pv[x.id].scorch <= 0 && x.temp + w.heat > .15);
-    if (from.length && pol.fx.sail && empty.length && rng.chance(.5)) { const t = pol.fx.ocean ? rng.pick(empty) : empty.find(x => from.some(q => geo.provs[q].over.includes(x.id))); if (t) { if (rng.chance(.22)) { return void killPerson(sim, p, 'at sea', null, 2, `${P(p)} sails for the edge of the map from ${V(sim, from[0])} and is not seen again. ${rng.pick(['The parrot comes back.', 'Every year someone lights a lamp.', 'The map is updated to include the disappearance.'])}`); } const src = rng.pick(from), id = sim.log({ type: 'explore', w: 2, p: t.id, a: ['P' + p.id, 'N' + pol.id], text: `${P(p)} sails until the food is mostly opinions, and finds ${V(sim, t.id)}. ${rng.pick(['There is a beach. There is a long silence. Someone plants a flag in a crab.', 'The locals are birds and give nothing away.', 'It smells of rain and of not having been owned.'])}` }); p.deeds.push(id); p.fame += 2; p.prov = t.id; settle(sim, pol, src, t.id, id); return; } }
-    const ns = neighbours(sim, pol); if (ns.length && rng.chance(.4)) { const o = w.polities[rng.pick(ns)], cu = w.cultures[o.cul]; const id = sim.log({ type: 'travel', w: 1, p: o.cap, a: ['P' + p.id, 'N' + o.id], text: `${P(p)} travels through ${the(o)} and reports that the people there ${rng.pick(cu.customs)}. Nobody at home believes a word.` }); p.deeds.push(id); p.fame++; pol.rel[o.id] = o.rel[pol.id] = clamp((pol.rel[o.id] ?? 0) + .2, -1, 1); }
+    if (from.length && pol.fx.sail && empty.length && rng.chance(.5)) { const t = pol.fx.ocean ? rng.pick(empty) : empty.find(x => from.some(q => geo.provs[q].over.includes(x.id))); if (t) { if (rng.chance(.22)) { return void killPerson(sim, p, 'at sea', null, 2, `${P(p)} sails for the edge of the map from ${V(sim, from[0])} and is not seen again. ${rng.pick(['The parrot comes back.', 'Every year someone lights a lamp.', 'The map is updated to include the disappearance.'])}`); } const src = rng.pick(from), id = sim.log({ type: 'explore', w: 2, p: t.id, a: ['P' + p.id, 'N' + pol.id], text: `${nth('sails', w.evN, { p: P(p), v: V(sim, t.id) })} ${rng.pick(['There is a beach. There is a long silence. Someone plants a flag in a crab.', 'The locals are birds and give nothing away.', 'It smells of rain and of not having been owned.'])}` }); p.deeds.push(id); p.fame += 2; p.prov = t.id; settle(sim, pol, src, t.id, id); return; } }
+    const ns = neighbours(sim, pol); if (ns.length && rng.chance(.4)) { const o = w.polities[rng.pick(ns)], cu = w.cultures[o.cul]; const id = sim.log({ type: 'travel', w: 1, p: o.cap, a: ['P' + p.id, 'N' + o.id], text: nth('travelled', w.evN, { p: P(p), n: the(o), x: rng.pick(cu.customs) }) }); p.deeds.push(id); p.fame++; pol.rel[o.id] = o.rel[pol.id] = clamp((pol.rel[o.id] ?? 0) + .2, -1, 1); }
   },
   heretic(sim, p, pol) {
     const { w, rng } = sim, f = w.faiths[pol.faith], L = w.people[pol.lead];
     const say = sim.tell('claim');
     const id = sim.log({ type: 'heresy', w: (w.heresyN = (w.heresyN || 0) + 1) <= 30 || w.lucid > 60 && rng.chance(.3) ? 2 : 1, p: p.prov, c: w.lastOdd ?? null, a: ['P' + p.id, 'N' + pol.id], text: `${P(p)} claims ${say}. ${sim.tell('heresy')}` }); sim.lucid(1.6, id); p.deeds.push(id); p.fame += 2;
-    if (f && w.cultures[pol.cul].val.piety > .45 && rng.chance(.3)) killPerson(sim, p, 'on a very small fire', id, 2, `${The(pol)} burns ${P(p)} for saying so. ${L ? P(L) : 'The court'} cannot look at the horizon afterwards.`);
+    if (f && w.cultures[pol.cul].val.piety > .45 && rng.chance(.3)) killPerson(sim, p, 'on a very small fire', id, 2, nth('burnt', w.evN, { p: P(p), n: the(pol), N: The(pol), l: L ? P(L) : 'the judge', L: L ? P(L) : 'The judge' }));
   },
   lover(sim, p, pol) {
     const { w, rng } = sim; if (p.love >= 0) { const q = w.people[p.love]; if (q.died && rng.chance(.4)) killPerson(sim, p, 'of what the physicians call a draught', q.deathEv ?? null, 1); return; }
@@ -96,7 +98,7 @@ const ACT = {
   },
   slayer(sim, p, pol, m) { const { w, rng } = sim; m = m || w.monsters.find(m => pol.provs.includes(m.p)); if (m) nightmareSlain(sim, m, p, pol); },
   fool(sim, p, pol) {
-    const { w, rng } = sim, L = w.people[pol.lead]; if (p.fame > 4 || !L) return; const id = sim.log({ type: 'fool', w: 1, p: pol.cap, a: ['P' + p.id, 'P' + L.id], text: sim.say('p212', [`${P(p)} tells ${P(L)} the truth, with bells on. It is allowed because of the bells.`, `${P(p)} lies down in the middle of ${V(sim, pol.cap)} and asks everyone to keep it down, someone is sleeping. The laugh takes a moment to arrive.`, `${P(p)} is asked to guess the king’s weight and answers in regrets.`]) }); p.deeds.push(id); p.fame++; sim.lucid(.4, id);
+    const { w, rng } = sim, L = w.people[pol.lead]; if (p.fame > 4 || !L) return; const id = sim.log({ type: 'fool', w: 1, p: pol.cap, a: ['P' + p.id, 'P' + L.id], text: sim.say('p212', [`${P(p)} tells ${P(L)} the truth, with bells on. It is allowed because of the bells.`, `${P(p)} lies down in the middle of ${V(sim, pol.cap)} and asks everyone to keep it down, someone is sleeping. The laugh takes a moment to arrive.`, `${P(p)} is asked to guess the weight of ${P(L)} and answers in regrets.`, ...more('fool', { p: P(p), l: P(L), v: V(sim, pol.cap) })]) }); p.deeds.push(id); p.fame++; sim.lucid(.4, id);
   },
 };
 export const ACTS = ACT;
